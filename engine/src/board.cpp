@@ -1,4 +1,5 @@
-#include "board.h"
+#include "../include/board.h"
+
 
 
 vector<position> Board::valid_moves(position currentPos, MoveValidator function){
@@ -42,6 +43,45 @@ bool Board::is_valid_queen_move(position currentPos, position move){
 
 bool Board::is_valid_rook_move(position currentPos, position move){
     bool isValid = false;
+    int dx = abs(move.x - currentPos.x);
+    int dy = abs(move.y - currentPos.y);
+
+    if (dx == dy){
+        isValid = true;
+    }
+
+    if (!is_inbounds(move)){
+        return false;
+    }
+
+    int xAxis = 1;
+    int yAxis = 1;
+    if (move.x - currentPos.x <0){
+        xAxis*=-1;
+    }
+    if (move.y - currentPos.y){
+        yAxis*=-1;
+    }
+    if (dx == 0){
+        return 0;
+    }
+    
+    for (int i = 1; i <  dx; i++){
+        if (board[currentPos.x+i*xAxis][currentPos.y+i*yAxis] != 0){
+            return false;   
+        }
+    }
+    if (!is_inbounds(move)){
+        isValid = false;  
+    }
+    if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
+        isValid = false;
+    }
+
+
+
+    
+
 
     return isValid;
 
@@ -56,6 +96,21 @@ bool Board::is_valid_bishop_move(position currentPos, position move){
 
 bool Board::is_valid_knight_move(position currentPos, position move){
     bool isValid = false;
+    int dx = abs(move.x - currentPos.x);
+    int dy = abs(move.y - currentPos.y);
+    //is it a square a knight can move to based on its move pattern
+    if (dx == 2 && dy == 1 || dy == 2 && dx == 1){
+        isValid = true;
+    }
+    //is it inbounds
+    if (!is_inbounds(move)){
+        isValid = false;  
+    }
+    //is it occupied by same colour piece
+    if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
+        isValid = false;
+    }
+
 
     return isValid;
 
@@ -68,7 +123,18 @@ bool Board::is_valid_pawn_move(position currentPos, position move){
 
 }
 
+bool Board::is_same_colour(uint8_t piece1, uint8_t piece2){
+    if (piece2 == 0){
+        return false;
+    }
+    uint8_t mask = 0x80;
+    return (piece1 & mask) == (piece2 & mask);
+}
 
+bool Board::is_inbounds(position move){
+    return (0 <= move.x && 8 > move.x && 0 <= move.y && 8 > move.y);
+
+}
 
 bool Board::select_piece(position currentPos){
     /*
@@ -79,6 +145,8 @@ bool Board::select_piece(position currentPos){
     @return: 1 if was successful and 0 if not
     */
     //this->currentPos = &currentPos;
+
+    printf("hello\n");
     uint8_t piece = board[currentPos.x][currentPos.y];
     uint8_t pieceMask = 0x0F;
     validMoves.clear();
@@ -101,6 +169,9 @@ bool Board::select_piece(position currentPos){
         return 0;
     }
     validMoves = valid_moves(currentPos, fn);
+    for (int i = 0; i < validMoves.size(); i++){
+        printf("%d,%d\n",validMoves[i].x,validMoves[i].y);
+    }
 
     return 1;
 
@@ -157,5 +228,9 @@ int main(){
     
     Board test = Board();
     test.display_board();
+    position knight;
+    knight.x = 1;
+    knight.y = 0;
+    test.select_piece(knight);
     return 0;
 }

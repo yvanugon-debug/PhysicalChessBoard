@@ -23,14 +23,14 @@ class Board{
     protected:
 
     public:
-        uint8_t movedMask = 0x40;
-        uint8_t blackMask = 0x80;
-        uint8_t pawn = 1;
-        uint8_t knight = 2;
-        uint8_t bishop = 3;
-        uint8_t rook = 4;
-        uint8_t queen = 5;
-        uint8_t king = 6;
+        static constexpr uint8_t movedMask = 0x40;
+        static constexpr uint8_t blackMask = 0x80;
+        static constexpr uint8_t pawn = 1;
+        static constexpr uint8_t knight = 2;
+        static constexpr uint8_t bishop = 3;
+        static constexpr uint8_t rook = 4;
+        static constexpr uint8_t queen = 5;
+        static constexpr uint8_t king = 6;
         Board();
         void display_board();
         bool select_piece(position currentPos);
@@ -41,6 +41,9 @@ class Board{
         bool is_valid_rook_move(position currentPos, position move);
         bool is_valid_queen_move(position currentPos, position move);
         bool is_valid_king_move(position currentPos, position move);
+
+        bool is_same_colour(uint8_t piece1, uint8_t piece2);
+        bool is_inbounds(position move);
         
 
     
