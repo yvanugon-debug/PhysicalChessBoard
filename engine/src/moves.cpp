@@ -1,0 +1,139 @@
+#include "../include/board.h"
+
+
+vector<position> Board::valid_moves(position currentPos, MoveValidator function){
+    vector<position> validMoves = {};
+    
+    bool allChecked = false;
+    for (int i = 0; i<8; i++){
+        for (int j = 0; j < 8 ; j++){
+            position move;
+            move.x = i;
+            move.y = j;
+            if ((this->*function)(currentPos, move)){
+                
+                validMoves.push_back(move);
+                
+            }
+            
+        }
+    }
+    return validMoves;
+}
+
+bool Board::is_valid_king_move(position currentPos, position move){
+    bool isValid = false;
+    int dx = abs(currentPos.x - move.x);
+    int dy = abs(currentPos.y - move.y);
+    if (dx <= 1 && dy <= 1){
+        isValid = true;
+    }
+
+
+    return isValid;
+
+}
+
+bool Board::is_valid_queen_move(position currentPos, position move){
+    bool isValid = false;
+
+    return isValid;
+
+
+
+}
+
+bool Board::is_valid_rook_move(position currentPos, position move){
+    bool isValid = false;
+    int dx = abs(move.x - currentPos.x);
+    int dy = abs(move.y - currentPos.y);
+
+    if (dx == dy){
+        isValid = true;
+    }
+
+    if (!is_inbounds(move)){
+        return false;
+    }
+
+    int xAxis = 1;
+    int yAxis = 1;
+    if (move.x - currentPos.x <0){
+        xAxis*=-1;
+    }
+    if (move.y - currentPos.y){
+        yAxis*=-1;
+    }
+    if (dx == 0){
+        return 0;
+    }
+    
+    for (int i = 1; i <  dx; i++){
+        if (board[currentPos.x+i*xAxis][currentPos.y+i*yAxis] != 0){
+            return false;   
+        }
+    }
+    if (!is_inbounds(move)){
+        isValid = false;  
+    }
+    if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
+        isValid = false;
+    }
+
+
+
+    
+
+
+    return isValid;
+
+}
+
+bool Board::is_valid_bishop_move(position currentPos, position move){
+    bool isValid = false;
+
+    return isValid;
+
+}
+
+bool Board::is_valid_knight_move(position currentPos, position move){
+    bool isValid = false;
+    int dx = abs(move.x - currentPos.x);
+    int dy = abs(move.y - currentPos.y);
+    //is it a square a knight can move to based on its move pattern
+    if (dx == 2 && dy == 1 || dy == 2 && dx == 1){
+        isValid = true;
+    }
+    //is it inbounds
+    if (!is_inbounds(move)){
+        isValid = false;  
+    }
+    //is it occupied by same colour piece
+    if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
+        isValid = false;
+    }
+
+
+    return isValid;
+
+}
+
+bool Board::is_valid_pawn_move(position currentPos, position move){
+    bool isValid = false;
+
+    return isValid;
+
+}
+
+bool Board::is_same_colour(uint8_t piece1, uint8_t piece2){
+    if (piece2 == 0){
+        return false;
+    }
+    uint8_t mask = 0x80;
+    return (piece1 & mask) == (piece2 & mask);
+}
+
+bool Board::is_inbounds(position move){
+    return (0 <= move.x && 8 > move.x && 0 <= move.y && 8 > move.y);
+
+}
