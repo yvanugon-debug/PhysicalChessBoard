@@ -1,0 +1,51 @@
+#include <iostream>
+#include <vector>
+#include <cstdint>
+#include <map>
+
+using namespace std;
+
+typedef struct position{
+    int x;
+    int y;
+}position;
+
+
+class Board{
+    private:
+        uint8_t board[8][8];
+        vector<position> validMoves = {};
+        position currentPos;
+        using MoveValidator = bool(Board::*)(position,position);
+        
+
+
+    protected:
+
+    public:
+        uint8_t movedMask = 0x40;
+        uint8_t blackMask = 0x80;
+        uint8_t pawn = 1;
+        uint8_t knight = 2;
+        uint8_t bishop = 3;
+        uint8_t rook = 4;
+        uint8_t queen = 5;
+        uint8_t king = 6;
+        Board();
+        void display_board();
+        bool select_piece(position currentPos);
+        vector<position> valid_moves(position currentPos, MoveValidator funct);
+        bool is_valid_pawn_move(position currentPos, position move);
+        bool is_valid_knight_move(position currentPos, position move);
+        bool is_valid_bishop_move(position currentPos, position move);
+        bool is_valid_rook_move(position currentPos, position move);
+        bool is_valid_queen_move(position currentPos, position move);
+        bool is_valid_king_move(position currentPos, position move);
+        
+
+    
+
+
+    
+};
+
