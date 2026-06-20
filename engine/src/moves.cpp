@@ -3,7 +3,7 @@
 
 vector<position> Board::valid_moves(position currentPos, MoveValidator function){
     vector<position> validMoves = {};
-    
+    printf("validating moves\n");
     bool allChecked = false;
     for (int i = 0; i<8; i++){
         for (int j = 0; j < 8 ; j++){
@@ -22,11 +22,21 @@ vector<position> Board::valid_moves(position currentPos, MoveValidator function)
 }
 
 bool Board::is_valid_king_move(position currentPos, position move){
+
     bool isValid = false;
+    if (!is_inbounds(move)){
+        return false;  
+    }
+    
     int dx = abs(currentPos.x - move.x);
     int dy = abs(currentPos.y - move.y);
+
     if (dx <= 1 && dy <= 1){
         isValid = true;
+    }
+
+    if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
+        isValid = false;
     }
 
 
@@ -36,7 +46,82 @@ bool Board::is_valid_king_move(position currentPos, position move){
 
 bool Board::is_valid_queen_move(position currentPos, position move){
     bool isValid = false;
+    
+    int dx = abs(move.x - currentPos.x);
+    int dy = abs(move.y - currentPos.y);
+    if (!is_inbounds(move)){
+        return false;  
+    }
 
+    
+ 
+    
+    if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
+        isValid = false;
+    }
+
+    if ((dx == 0 && dy != 0)){
+        isValid = true;
+        int step = 1;
+        if ((move.y-currentPos.y) < 0){
+            step *= -1;
+        }
+
+        for (int i = 1; i < dy; i++){
+            
+            if(board[move.x][currentPos.y + i * step] != 0){
+                isValid = false;
+            }
+        }
+        
+        
+    }else if (dy == 0 && dx != 0){
+        isValid = true;
+        int step = 1;
+        if ((move.x-currentPos.x) < 0){
+            step *= -1;
+        }
+        
+        for (int i = 1;  i < dx; i++){
+            
+            
+            
+            if (board[currentPos.x + i*step][move.y] != 0){
+                
+                isValid = false;
+            }
+            
+        }
+     
+    }else if (dx == dy){
+        isValid = true;
+        int xAxis = 1;
+        int yAxis = 1;
+        if (move.x - currentPos.x <0){
+            xAxis*=-1;
+        }
+        if (move.y - currentPos.y < 0){
+            yAxis*=-1;
+        }
+        if (dx == 0){
+            return 0;
+        }
+        
+        if (!is_inbounds(move)){
+            return false;  
+        }
+        
+        for (int i = 1; i < dx; i++){
+            if (board[currentPos.x+i*xAxis][currentPos.y+i*yAxis] != 0){
+                
+                return false;   
+            }
+        }      
+    }
+    if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
+        isValid = false;
+    }
+    
     return isValid;
 
 
@@ -44,6 +129,58 @@ bool Board::is_valid_queen_move(position currentPos, position move){
 }
 
 bool Board::is_valid_rook_move(position currentPos, position move){
+    
+    bool isValid = false;
+    int dx = abs(move.x - currentPos.x);
+    int dy = abs(move.y - currentPos.y);
+
+    if (!is_inbounds(move)){
+        return false;  
+    }
+    
+    if ((dx == 0 && dy != 0)){
+        isValid = true;
+        int step = 1;
+        if ((move.y-currentPos.y) < 0){
+            step *= -1;
+        }
+
+        for (int i = 1; i < dy; i++){
+            
+            if(board[move.x][currentPos.y + i * step] != 0){
+                isValid = false;
+            }
+        }
+        
+        
+    }else if (dy == 0 && dx != 0){
+        isValid = true;
+        int step = 1;
+        if ((move.x-currentPos.x) < 0){
+            step *= -1;
+        }
+        
+        for (int i = 1;  i < dx; i++){
+            
+            
+            
+            if (board[currentPos.x + i*step][move.y] == 0){
+                
+                isValid = false;
+            }
+            
+        }
+     
+    }
+    
+    if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
+        isValid = false;
+    }
+    return isValid;
+
+}
+
+bool Board::is_valid_bishop_move(position currentPos, position move){
     bool isValid = false;
     int dx = abs(move.x - currentPos.x);
     int dy = abs(move.y - currentPos.y);
@@ -61,36 +198,26 @@ bool Board::is_valid_rook_move(position currentPos, position move){
     if (move.x - currentPos.x <0){
         xAxis*=-1;
     }
-    if (move.y - currentPos.y){
+    if (move.y - currentPos.y < 0){
         yAxis*=-1;
     }
     if (dx == 0){
         return 0;
     }
+    if (!is_inbounds(move)){
+        return false;  
+    }
     
-    for (int i = 1; i <  dx; i++){
+    for (int i = 1; i < dx; i++){
         if (board[currentPos.x+i*xAxis][currentPos.y+i*yAxis] != 0){
             return false;   
         }
     }
-    if (!is_inbounds(move)){
-        isValid = false;  
-    }
+    
     if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
         isValid = false;
     }
 
-
-
-    
-
-
-    return isValid;
-
-}
-
-bool Board::is_valid_bishop_move(position currentPos, position move){
-    bool isValid = false;
 
     return isValid;
 
