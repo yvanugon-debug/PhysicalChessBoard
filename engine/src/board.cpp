@@ -37,9 +37,9 @@ bool Board::select_piece(position currentPos){
         return 0;
     }
     validMoves = valid_moves(currentPos, fn);
-    // for (int i = 0; i < validMoves.size(); i++){
-    //     printf("%d,%d\n",validMoves[i].x,validMoves[i].y);
-    // }
+    for (int i = 0; i < validMoves.size(); i++){
+        printf("%d,%d\n",validMoves[i].x,validMoves[i].y);
+    }
 
     return 1;
 
@@ -60,7 +60,7 @@ Board::Board(){
     }
     
     for (int i = 0; i < 8; i++){
-        //board[i][1] = pawn;
+        board[i][1] = pawn;
         board[i][6] = pawn | blackMask;
     }
 
@@ -98,7 +98,7 @@ int main(){
     test.display_board();
     position knight;
     knight.x = 3;
-    knight.y = 0;
+    knight.y = 1;
     test.select_piece(knight);
     return 0;
 }

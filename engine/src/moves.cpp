@@ -24,15 +24,20 @@ vector<position> Board::valid_moves(position currentPos, MoveValidator function)
 bool Board::is_valid_king_move(position currentPos, position move){
 
     bool isValid = false;
+
     if (!is_inbounds(move)){
         return false;  
     }
-    
+
     int dx = abs(currentPos.x - move.x);
     int dy = abs(currentPos.y - move.y);
 
     if (dx <= 1 && dy <= 1){
         isValid = true;
+    }
+
+    if (dx == 0 && dy == 0){
+        return false;
     }
 
     if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
@@ -246,7 +251,41 @@ bool Board::is_valid_knight_move(position currentPos, position move){
 }
 
 bool Board::is_valid_pawn_move(position currentPos, position move){
+    
     bool isValid = false;
+    uint8_t piece = board[currentPos.x][currentPos.y];
+    int baseNum = 1;
+    if (blackMask & piece == blackMask){
+        baseNum = -1;
+    }
+
+    if (move.y == (currentPos.y + 2 * baseNum)){
+       
+        if ((movedMask & piece) == 0 && currentPos.x == move.x){
+            
+            if (board[currentPos.x][currentPos.y +baseNum] == 0 && board[move.x][move.y] ==0){
+                
+                isValid = true;
+            }
+        }
+    }
+    if (move.y == currentPos.y + baseNum){
+        //regular push
+        if (move.x == currentPos.x){
+            if (board[move.x][move.y] == 0){
+                isValid = true;
+            }
+        }
+        //capture
+        if (currentPos.x + 1 == move.x || currentPos.x - 1 == move.x){
+            if (board[move.x][move.y] != 0){
+                if (board[currentPos.x][currentPos.y] & blackMask != board[move.x][move.y] & blackMask){
+                    isValid = true;
+                }
+            }
+        }
+        //en passant
+    }
 
     return isValid;
 
