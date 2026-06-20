@@ -1,7 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <cstdint>
-#include <map>
+
 
 using namespace std;
 
@@ -15,14 +15,12 @@ class Board{
     private:
         uint8_t board[8][8];
         vector<position> validMoves = {};
+        //required for when a piece is selescted so that it can be deselected detect a move to the currentPos
         position currentPos;
-        using MoveValidator = bool(Board::*)(position,position);
         
 
-
-    protected:
-
     public:
+        using MoveValidator = bool(Board::*)(position,position);
         static constexpr uint8_t movedMask = 0x40;
         static constexpr uint8_t blackMask = 0x80;
         static constexpr uint8_t pawn = 1;

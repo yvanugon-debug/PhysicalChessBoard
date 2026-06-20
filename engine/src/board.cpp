@@ -99,6 +99,6 @@ int main(){
     position knight;
     knight.x = 3;
     knight.y = 1;
-    test.select_piece(knight);
+    //test.select_piece(knight);
     return 0;
 }

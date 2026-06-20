@@ -4,7 +4,7 @@
 vector<position> Board::valid_moves(position currentPos, MoveValidator function){
     vector<position> validMoves = {};
     printf("validating moves\n");
-    bool allChecked = false;
+    
     for (int i = 0; i<8; i++){
         for (int j = 0; j < 8 ; j++){
             position move;
@@ -61,9 +61,7 @@ bool Board::is_valid_queen_move(position currentPos, position move){
     
  
     
-    if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
-        isValid = false;
-    }
+    
 
     if ((dx == 0 && dy != 0)){
         isValid = true;
@@ -108,9 +106,7 @@ bool Board::is_valid_queen_move(position currentPos, position move){
         if (move.y - currentPos.y < 0){
             yAxis*=-1;
         }
-        if (dx == 0){
-            return 0;
-        }
+        
         
         if (!is_inbounds(move)){
             return false;  
@@ -169,7 +165,7 @@ bool Board::is_valid_rook_move(position currentPos, position move){
             
             
             
-            if (board[currentPos.x + i*step][move.y] == 0){
+            if (board[currentPos.x + i*step][move.y] != 0){
                 
                 isValid = false;
             }
@@ -255,7 +251,7 @@ bool Board::is_valid_pawn_move(position currentPos, position move){
     bool isValid = false;
     uint8_t piece = board[currentPos.x][currentPos.y];
     int baseNum = 1;
-    if (blackMask & piece == blackMask){
+    if ((blackMask & piece) == blackMask){
         baseNum = -1;
     }
 
@@ -279,7 +275,7 @@ bool Board::is_valid_pawn_move(position currentPos, position move){
         //capture
         if (currentPos.x + 1 == move.x || currentPos.x - 1 == move.x){
             if (board[move.x][move.y] != 0){
-                if (board[currentPos.x][currentPos.y] & blackMask != board[move.x][move.y] & blackMask){
+                if ((board[currentPos.x][currentPos.y] & blackMask) != (board[move.x][move.y] & blackMask)){
                     isValid = true;
                 }
             }
