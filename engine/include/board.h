@@ -17,7 +17,8 @@ class Board{
         vector<position> validMoves = {};
         //required for when a piece is selescted so that it can be deselected detect a move to the currentPos
         position currentPos;
-        position enPassantFlag = {0,0};
+        //stores {0,0} if no enpassant is valid otherwise it will store the capturable square
+        position enPassantPawn = {0,0};
         
 
     public:

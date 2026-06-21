@@ -91,20 +91,3 @@ void Board::display_board(){
     }
 
 }
-int main(){
-
-    
-    Board test = Board();
-    test.display_board();
-    position knight;
-    knight.x = 3;
-    knight.y = 1;
-    test.select_piece(knight);
-    position move;
-    move.x = 3;
-    move.y = 2;
-    printf("entering move function\n");
-    test.move_piece(move);
-    test.display_board();
-    return 0;
-}

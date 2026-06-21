@@ -6,31 +6,43 @@ void Board::move_piece(position move){
 
     printf("moving piece\n");
     if (move.x == currentPos.x && move.y == currentPos.y){
+        
         validMoves.clear();
         currentPos.x = 0;
         currentPos.y = 0;
         return;
     }
-    enPassantFlag = {0,0};
+   
+
+    //deal with enpassant capture
+    int step = 1;
+    if ((board[currentPos.x][currentPos.y] & blackMask) == blackMask){
+        step = -1;
+    }
+    if (enPassantPawn.y == move.y && enPassantPawn.x == move.x){    
+        board[enPassantPawn.x][enPassantPawn.y - step] = 0;
+    }
+    enPassantPawn = {0,0};
+    
     
     for (int i = 0; i < validMoves.size(); i++){
+
         
         if (validMoves[i].x == move.x && validMoves[i].y == move.y){
-            if ((0x04 & board[currentPos.x][currentPos.y]) == 1){
-                if (abs(move.y - currentPos.y) == 2){
-                    enPassantFlag = {move.x, move.y};
-                }
+            
+            if (abs(move.y - currentPos.y) == 2){
+                //this will store the empty square that is capturable
+                enPassantPawn = {move.x, move.y - step};
             }
+            
             //apply has moved mask so that it is no longe considered for double pawn moves or castling
             board[currentPos.x][currentPos.y] = movedMask | board[currentPos.x][currentPos.y];
             board[move.x][move.y] = board[currentPos.x][currentPos.y];
             board[currentPos.x][currentPos.y] = 0;
             
-
-
-            
         }
     }
+    validMoves.clear();
 }
 
 bool Board::is_valid_castle(position currentPos, position move){
@@ -41,6 +53,19 @@ bool Board::is_valid_castle(position currentPos, position move){
 
 bool Board::is_valid_enpassant(position currentPos, position move){
     bool isValid = false;
+    
+    if (enPassantPawn.x == 0 && enPassantPawn.y == 0){
+        
+        return isValid;
+    }
+
+   
+
+    if (enPassantPawn.x == move.x && enPassantPawn.y == move.y){
+        
+        isValid = true;
+    }
+
 
     return isValid;
 }
@@ -325,8 +350,13 @@ bool Board::is_valid_pawn_move(position currentPos, position move){
                     isValid = true;
                 }
             }
+            //en passant
+            else if(is_valid_enpassant(currentPos, move)){
+                
+                isValid = true;
+            }
         }
-        //en passant
+        
     }
 
     return isValid;
