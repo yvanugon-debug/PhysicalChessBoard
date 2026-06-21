@@ -1,8 +1,54 @@
 #include "../include/board.h"
 
 
+
+void Board::move_piece(position move){
+
+    printf("moving piece\n");
+    if (move.x == currentPos.x && move.y == currentPos.y){
+        validMoves.clear();
+        currentPos.x = 0;
+        currentPos.y = 0;
+        return;
+    }
+    enPassantFlag = {0,0};
+    
+    for (int i = 0; i < validMoves.size(); i++){
+        
+        if (validMoves[i].x == move.x && validMoves[i].y == move.y){
+            if ((0x04 & board[currentPos.x][currentPos.y]) == 1){
+                if (abs(move.y - currentPos.y) == 2){
+                    enPassantFlag = {move.x, move.y};
+                }
+            }
+            //apply has moved mask so that it is no longe considered for double pawn moves or castling
+            board[currentPos.x][currentPos.y] = movedMask | board[currentPos.x][currentPos.y];
+            board[move.x][move.y] = board[currentPos.x][currentPos.y];
+            board[currentPos.x][currentPos.y] = 0;
+            
+
+
+            
+        }
+    }
+}
+
+bool Board::is_valid_castle(position currentPos, position move){
+    bool isValid = false;
+
+    return isValid;
+}
+
+bool Board::is_valid_enpassant(position currentPos, position move){
+    bool isValid = false;
+
+    return isValid;
+}
+
 vector<position> Board::valid_moves(position currentPos, MoveValidator function){
     vector<position> validMoves = {};
+    this->currentPos.x = currentPos.x;
+    this->currentPos.y = currentPos.y;
     printf("validating moves\n");
     
     for (int i = 0; i<8; i++){

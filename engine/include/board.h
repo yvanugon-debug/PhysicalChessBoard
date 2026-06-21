@@ -17,6 +17,7 @@ class Board{
         vector<position> validMoves = {};
         //required for when a piece is selescted so that it can be deselected detect a move to the currentPos
         position currentPos;
+        position enPassantFlag = {0,0};
         
 
     public:
@@ -39,6 +40,9 @@ class Board{
         bool is_valid_rook_move(position currentPos, position move);
         bool is_valid_queen_move(position currentPos, position move);
         bool is_valid_king_move(position currentPos, position move);
+        void move_piece(position move);
+        bool is_valid_enpassant(position currentPos, position move);
+        bool is_valid_castle(position currentPos, position move);
 
         bool is_same_colour(uint8_t piece1, uint8_t piece2);
         bool is_inbounds(position move);

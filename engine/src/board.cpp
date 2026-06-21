@@ -15,7 +15,7 @@ bool Board::select_piece(position currentPos){
 
     printf("selecting piece\n");
     uint8_t piece = board[currentPos.x][currentPos.y];
-    //printf("%d\n",(int)piece);
+    
     uint8_t pieceMask = 0x0F;
     validMoves.clear();
     uint8_t type = piece & pieceMask;
@@ -99,6 +99,12 @@ int main(){
     position knight;
     knight.x = 3;
     knight.y = 1;
-    //test.select_piece(knight);
+    test.select_piece(knight);
+    position move;
+    move.x = 3;
+    move.y = 2;
+    printf("entering move function\n");
+    test.move_piece(move);
+    test.display_board();
     return 0;
 }
