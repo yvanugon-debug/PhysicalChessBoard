@@ -35,18 +35,60 @@ void Board::move_piece(position move){
                 enPassantPawn = {move.x, move.y - step};
             }
             
-            //apply has moved mask so that it is no longe considered for double pawn moves or castling
+            //apply has moved mask so that it is no longer considered for double pawn moves or castling
             board[currentPos.x][currentPos.y] = movedMask | board[currentPos.x][currentPos.y];
             board[move.x][move.y] = board[currentPos.x][currentPos.y];
             board[currentPos.x][currentPos.y] = 0;
+            
+            if ((board[move.x][move.y] & 0x0F) == pawn){
+                if (move.y == 0 || move.y == 7){
+                    promote(move);
+                }
+            }
             
         }
     }
     validMoves.clear();
 }
 
+void Board::promote(position pos){
+    char userInput;
+    printf("to promote to a queen enter q\n");
+    printf("to promote to a knight enter k\n");
+    printf("to promote to a bishop enter b\n");
+    printf("to promote to a rook enter r\n");
+    printf("enter your result: ");
+    scanf(" %c", &userInput);
+    uint8_t colour = blackMask & board[pos.x][pos.y];
+    uint8_t piece;
+
+    switch(userInput){
+        case ('q'):
+            piece = queen;
+            break;
+        case ('r'):
+            piece =rook;
+            break;
+        case ('b'):
+            piece = bishop;
+            break;
+        case ('k'):
+            piece = knight;
+            break;
+        default:
+            printf("invalid input\n");
+            promote(pos);
+            return;
+    };
+    piece = piece | colour;
+    piece = piece | movedMask;
+    board[pos.x][pos.y]  = piece;
+
+}
+
 bool Board::is_valid_castle(position currentPos, position move){
     bool isValid = false;
+
 
     return isValid;
 }

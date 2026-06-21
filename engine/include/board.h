@@ -44,7 +44,7 @@ class Board{
         void move_piece(position move);
         bool is_valid_enpassant(position currentPos, position move);
         bool is_valid_castle(position currentPos, position move);
-
+        void promote(position pos);
         bool is_same_colour(uint8_t piece1, uint8_t piece2);
         bool is_inbounds(position move);
         
