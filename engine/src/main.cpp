@@ -31,10 +31,30 @@ int main(){
     move = {3,6};
     test.move_piece(move);
 
-    knight = {3,6};
+    knight = {1,0};
     test.select_piece(knight);
-    move = {2,7};
+    move = {2,2};
     test.move_piece(move);
+
+    knight = {2,0};
+    test.select_piece(knight);
+    move = {4,2};
+    test.move_piece(move);
+
+    knight = {3,0};
+    test.select_piece(knight);
+    move = {3,2};
+    test.move_piece(move);
+
+    knight = {4,0};
+    test.select_piece(knight);
+    move = {2,0};
+    test.move_piece(move);
+
+    // knight = {3,6};
+    // test.select_piece(knight);
+    // move = {2,7};
+    // test.move_piece(move);
 
     test.display_board();
     return 0;

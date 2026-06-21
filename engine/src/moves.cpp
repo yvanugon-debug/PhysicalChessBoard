@@ -30,9 +30,13 @@ void Board::move_piece(position move){
         
         if (validMoves[i].x == move.x && validMoves[i].y == move.y){
             
-            if (abs(move.y - currentPos.y) == 2){
+            if (abs(move.y - currentPos.y) == 2 && (board[currentPos.x][currentPos.y] & 0x0F) == pawn){
                 //this will store the empty square that is capturable
                 enPassantPawn = {move.x, move.y - step};
+            }
+            //apply castling
+            if (((board[currentPos.x][currentPos.y])& 0x0F) == king && abs(move.x-currentPos.x) == 2){
+                castle(currentPos, move);
             }
             
             //apply has moved mask so that it is no longer considered for double pawn moves or castling
@@ -49,6 +53,19 @@ void Board::move_piece(position move){
         }
     }
     validMoves.clear();
+}
+
+void Board::castle(position pos, position move){
+    int baseNum = (move.x-pos.x)/abs(move.x-pos.x);
+    if (baseNum < 0){
+        board[(move.x+pos.x)/2][move.y] = board[0][move.y] | movedMask;
+        board[0][move.y] = 0;
+    }else{
+        board[(move.x+pos.x)/2][move.y] = board[7][move.y] | movedMask;
+        board[7][move.y] = 0;
+    }
+    
+
 }
 
 void Board::promote(position pos){
@@ -88,6 +105,27 @@ void Board::promote(position pos){
 
 bool Board::is_valid_castle(position currentPos, position move){
     bool isValid = false;
+    int baseNum = 1;
+    uint8_t castle = 0;
+    //castle long
+    if (move.x == 2 && move.y == currentPos.y){
+        castle = board[0][move.y];
+        baseNum = -1;
+    }else if(move.x == 6 && move.y == currentPos.y){
+        //castle short
+        castle = board[7][move.y];
+    }
+
+    if ((board[currentPos.x][currentPos.y] & movedMask) == 0 && (castle & movedMask) == 0){
+        isValid = true;
+    }
+
+    //to do check if it crosses a piece
+    //check that it doesnt move through check
+
+
+    
+
 
 
     return isValid;
@@ -123,12 +161,9 @@ vector<position> Board::valid_moves(position currentPos, MoveValidator function)
             position move;
             move.x = i;
             move.y = j;
-            if ((this->*function)(currentPos, move)){
-                
-                validMoves.push_back(move);
-                
-            }
-            
+            if ((this->*function)(currentPos, move)){    
+                validMoves.push_back(move);  
+            }   
         }
     }
     return validMoves;
@@ -155,6 +190,10 @@ bool Board::is_valid_king_move(position currentPos, position move){
 
     if (is_same_colour(board[currentPos.x][currentPos.y], board[move.x][move.y])){
         isValid = false;
+    }
+
+    if (is_valid_castle(currentPos, move)){
+        isValid = true;
     }
 
 
