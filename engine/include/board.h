@@ -57,8 +57,23 @@ class Board{
                                                     {bishop,&Board::is_valid_bishop_move}, 
                                                     {rook, &Board::is_valid_rook_move}, 
                                                     {queen ,&Board::is_valid_queen_move}};
+        void display_board_terminal();
+        void game_runner_terminal();
+        void select_piece_terminal();
         
+        bool is_game_end();
 
+        bool is_fifty_moves();
+        bool is_insufficient_material();
+        bool is_stalemate(position kingPos);
+        bool is_three_repeat();
+
+        bool is_checkmate(position kingPos);
+        
+        void game_runner();
+        void announce_winner();
+
+        
     
 
 

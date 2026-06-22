@@ -205,7 +205,7 @@ bool Board::is_move_into_check(position currentPos, position move){
     //simulate the board if the move was made
     board[move.x][move.y] = board[currentPos.x][currentPos.y];
     board[currentPos.x][currentPos.y] = 0;
-    display_board();
+    
     for (int i = 0; i < 8; i++){
         for (int j = 0; j< 8; j++){
             //fine the king and see if enemy can capture it

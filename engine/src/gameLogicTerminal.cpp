@@ -1,0 +1,27 @@
+#include "../include/board.h"
+
+
+
+
+bool Board::is_checkmate(position kingPos){
+    uint8_t colour = board[kingPos.x][kingPos.y] & blackMask;
+    if (!can_capture(kingPos, colour)){
+        return false;
+    }
+    for (int i = 0; i< 8; i++){
+        for (int j = 0; j < 8; j++){
+            uint8_t piece = board[i][j];
+            uint8_t type = piece & 0x0F;
+            uint8_t pieceColour = piece & blackMask;
+            if (piece != 0 && pieceColour == colour){
+                MoveValidator fn = pieceMoves.at(type);
+            }
+
+        }
+    }
+
+    return false;
+
+    
+}
+
