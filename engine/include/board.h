@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <cstdint>
+#include <map>
 
 
 using namespace std;
@@ -48,6 +49,14 @@ class Board{
         void castle(position pos, position move);
         bool is_same_colour(uint8_t piece1, uint8_t piece2);
         bool is_inbounds(position move);
+        bool can_capture(position target, uint8_t colour);
+        bool is_move_into_check(position currentPos, position move);
+        map<uint8_t, MoveValidator> pieceMoves = {  {pawn ,&Board::is_valid_pawn_move},
+                                                    {knight,&Board::is_valid_knight_move}, 
+                                                    {king, &Board::is_valid_king_move},
+                                                    {bishop,&Board::is_valid_bishop_move}, 
+                                                    {rook, &Board::is_valid_rook_move}, 
+                                                    {queen ,&Board::is_valid_queen_move}};
         
 
     

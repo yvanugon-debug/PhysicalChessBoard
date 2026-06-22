@@ -20,22 +20,11 @@ bool Board::select_piece(position currentPos){
     validMoves.clear();
     uint8_t type = piece & pieceMask;
     //adds the selected moves in to the allowed moves vector in the board class
-    MoveValidator fn = &Board::is_valid_pawn_move;
-    if (type == pawn){
-        fn = &Board::is_valid_pawn_move;
-    }else if(type == knight){
-        fn = &Board::is_valid_knight_move;
-    }else if(type == bishop){
-        fn = &Board::is_valid_bishop_move;
-    }else if(type == rook){
-        fn = &Board::is_valid_rook_move;
-    }else if(type == queen){
-        fn = &Board::is_valid_queen_move;
-    }else if(type == king){
-        fn = &Board::is_valid_king_move;
-    }else{
-        return 0;
+    if (type == 0){
+        return false;
     }
+    MoveValidator fn = pieceMoves.at(type);
+    
     validMoves = valid_moves(currentPos, fn);
     for (int i = 0; i < validMoves.size(); i++){
         printf("%d,%d\n",validMoves[i].x,validMoves[i].y);
@@ -51,6 +40,7 @@ bool Board::select_piece(position currentPos){
 
 Board::Board(){
     cout << "initialising board"<<endl;
+    
 
 
     for (int i = 0; i<8; i++){

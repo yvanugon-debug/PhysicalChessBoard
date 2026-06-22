@@ -1,6 +1,35 @@
 #include "../include/board.h"
 
 
+bool Board::can_capture(position target, uint8_t colour){
+    printf("entering can capture\n");
+    bool canCapture = false;
+    
+    for (int i =0; i<8; i++){
+        for (int j = 0; j<8; j++){
+            if (board[i][j] != 0 && (board[i][j] & blackMask) != colour){
+                if ((board[i][j] & 0x0F) == pawn){
+                    if (target.y == j+1 && (target.x == i +1 || target.x == i-1)){
+                        return true;
+                    }
+                }else{
+                    if (board[i][j] != 0){
+                        MoveValidator fn = pieceMoves.at((board[i][j] & 0x0F));
+                        position currentPos = {i,j};
+                        if ((this->*fn)(currentPos, target)){
+                            return true;
+                        }
+                    }
+                    
+
+                }
+
+            }
+        }
+    }
+    return canCapture;
+}
+
 
 void Board::move_piece(position move){
 
@@ -105,26 +134,40 @@ void Board::promote(position pos){
 
 bool Board::is_valid_castle(position currentPos, position move){
     bool isValid = false;
-    int baseNum = 1;
+    
     uint8_t castle = 0;
+    int baseNum = 1;
     //castle long
     if (move.x == 2 && move.y == currentPos.y){
-        castle = board[0][move.y];
         baseNum = -1;
+        castle = board[0][move.y];
+        for (int i = 1; i <4; i++){
+            if (board[i][move.y] != 0){
+                return false;
+            }
+        }
     }else if(move.x == 6 && move.y == currentPos.y){
         //castle short
         castle = board[7][move.y];
+        if (board[6][move.y] != 0 || board[5][move.y] != 0){
+            return false;
+        }
+    }else{
+        return false;
     }
 
     if ((board[currentPos.x][currentPos.y] & movedMask) == 0 && (castle & movedMask) == 0){
         isValid = true;
     }
-
-    //to do check if it crosses a piece
     //check that it doesnt move through check
+    position kingPos;
+    for (int i = 0; i < 3; i++){
+        kingPos = {currentPos.x+i*baseNum, currentPos.y};
+        if (can_capture(kingPos, board[currentPos.x][currentPos.y]&blackMask)){
+            return false;
+        }
 
-
-    
+    }
 
 
 
@@ -150,6 +193,43 @@ bool Board::is_valid_enpassant(position currentPos, position move){
     return isValid;
 }
 
+bool Board::is_move_into_check(position currentPos, position move){
+    bool isCheck = false;
+    //hold the value of board temporarily
+    uint8_t boardTemp[8][8];
+    for (int i = 0; i < 8; i++){
+        for (int j = 0; j < 8; j++){
+            boardTemp[i][j] = board[i][j];
+        }
+    }
+    //simulate the board if the move was made
+    board[move.x][move.y] = board[currentPos.x][currentPos.y];
+    board[currentPos.x][currentPos.y] = 0;
+    display_board();
+    for (int i = 0; i < 8; i++){
+        for (int j = 0; j< 8; j++){
+            //fine the king and see if enemy can capture it
+            
+            if (((board[i][j] & 0x0F) == king) && ((board[i][j] & blackMask) == (board[move.x][move.y] & blackMask))){
+                
+                position kingPos = {i,j};
+                if (can_capture(kingPos,board[kingPos.x][kingPos.y] & blackMask)){
+                    isCheck = true;   
+                }
+            }
+        }
+    }
+    for (int i = 0; i < 8; i++){
+        for(int j =0; j < 8; j++){
+            board[i][j] = boardTemp[i][j];
+        }
+    }
+
+
+    return isCheck;
+    
+}
+
 vector<position> Board::valid_moves(position currentPos, MoveValidator function){
     vector<position> validMoves = {};
     this->currentPos.x = currentPos.x;
@@ -161,8 +241,11 @@ vector<position> Board::valid_moves(position currentPos, MoveValidator function)
             position move;
             move.x = i;
             move.y = j;
-            if ((this->*function)(currentPos, move)){    
-                validMoves.push_back(move);  
+            if ((this->*function)(currentPos, move)){
+                if (!is_move_into_check(currentPos,move)){
+                    validMoves.push_back(move);  
+
+                } 
             }   
         }
     }
