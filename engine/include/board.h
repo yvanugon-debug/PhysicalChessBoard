@@ -39,7 +39,7 @@ class Board{
         static constexpr uint8_t queen = 5;
         static constexpr uint8_t king = 6;
         Board();
-        void display_board();
+        
         bool select_piece(position currentPos);
         vector<position> valid_moves(position currentPos, MoveValidator funct);
         bool is_valid_pawn_move(position currentPos, position move);
@@ -63,9 +63,12 @@ class Board{
                                                     {bishop,&Board::is_valid_bishop_move}, 
                                                     {rook, &Board::is_valid_rook_move}, 
                                                     {queen ,&Board::is_valid_queen_move}};
-        void display_board_terminal();
-        void game_runner_terminal();
-        void select_piece_terminal();
+        void display_board();
+        void game_runner();
+        void select_piece_game();
+        void move_piece_game();
+        
+        uint8_t turn = 0;
         
         bool is_game_end();
 
@@ -76,7 +79,7 @@ class Board{
 
         bool is_checkmate(position kingPos);
         
-        void game_runner();
+        
         void announce_winner();
 
         

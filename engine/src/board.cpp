@@ -26,9 +26,7 @@ bool Board::select_piece(position currentPos){
     MoveValidator fn = pieceMoves.at(type);
     
     validMoves = valid_moves(currentPos, fn);
-    for (int i = 0; i < validMoves.size(); i++){
-        printf("%d,%d\n",validMoves[i].x,validMoves[i].y);
-    }
+    
 
     return 1;
 
@@ -72,12 +70,4 @@ Board::Board(){
 
     
 }
-void Board::display_board(){
-    for (int i = 0; i < 8; i++){
-        for (int j = 0; j < 8; j++){
-            printf("%3d ", board[j][i]);
-        }
-        cout << endl;
-    }
 
-}
