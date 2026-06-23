@@ -51,3 +51,14 @@ bool Board::is_checkmate(position kingPos){
     return true;   
 }
 
+bool Board::is_fifty_moves(){
+
+}
+
+bool Board::is_insufficient_material(){
+
+}
+
+bool Board::is_three_repeat(){
+    
+}

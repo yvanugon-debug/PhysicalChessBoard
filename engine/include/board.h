@@ -20,9 +20,15 @@ class Board{
         position currentPos;
         //stores {0,0} if no enpassant is valid otherwise it will store the capturable square
         position enPassantPawn = {0,0};
+        uint8_t pastMoves[2][50][8][8];
+        int xorBit = 0;
+        
+        int moveSinceReset = 0;
+
         
 
     public:
+        void reset_move_tracker();
         using MoveValidator = bool(Board::*)(position,position);
         static constexpr uint8_t movedMask = 0x40;
         static constexpr uint8_t blackMask = 0x80;

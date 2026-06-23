@@ -32,6 +32,9 @@ bool Board::can_capture(position target, uint8_t colour){
 
 
 void Board::move_piece(position move){
+    //will be true if the move is a capture or a pawn move
+    bool resetFlag = false;
+
 
     printf("moving piece\n");
     if (move.x == currentPos.x && move.y == currentPos.y){
@@ -41,14 +44,19 @@ void Board::move_piece(position move){
         currentPos.y = 0;
         return;
     }
-   
+    if (board[move.x][move.y] != 0 || (board[currentPos.x][currentPos.y] & 0x0F) == pawn){
+        moveSinceReset = 0;
+    }
+    
 
     //deal with enpassant capture
     int step = 1;
     if ((board[currentPos.x][currentPos.y] & blackMask) == blackMask){
         step = -1;
     }
-    if (enPassantPawn.y == move.y && enPassantPawn.x == move.x){    
+    //deletes the pawn taken in enpassant
+    if (enPassantPawn.y == move.y && enPassantPawn.x == move.x && (0x0F &board[currentPos.x][currentPos.y]) == pawn){ 
+        resetFlag = true;
         board[enPassantPawn.x][enPassantPawn.y - step] = 0;
     }
     enPassantPawn = {0,0};
@@ -58,6 +66,9 @@ void Board::move_piece(position move){
 
         
         if (validMoves[i].x == move.x && validMoves[i].y == move.y){
+            if (board[move.x][move.y] != 0 || (board[currentPos.x][currentPos.y] & 0x0F) == pawn){
+                resetFlag = true;
+            }
             
             if (abs(move.y - currentPos.y) == 2 && (board[currentPos.x][currentPos.y] & 0x0F) == pawn){
                 //this will store the empty square that is capturable
@@ -81,7 +92,27 @@ void Board::move_piece(position move){
             
         }
     }
+    for (int i = 0; i < 8 ; i++){
+        for(int j = 0; j< 8; j++){
+            //store the colour (first bit) and piece type (last 4 bits)
+            pastMoves[xorBit][moveSinceReset][i][j] = (board[i][j] & 0x8F);
+            xorBit = xorBit ^ 1;
+            if (xorBit == 0){
+                moveSinceReset++;
+            }
+        }
+    }
+    if (resetFlag){
+        reset_move_tracker();
+    }
+
     validMoves.clear();
+}
+
+void Board::reset_move_tracker(){
+    xorBit = 0;
+    moveSinceReset = 0;
+
 }
 
 void Board::castle(position pos, position move){
