@@ -95,7 +95,7 @@ void Board::move_piece(position move){
     for (int i = 0; i < 8 ; i++){
         for(int j = 0; j< 8; j++){
             //store the colour (first bit) and piece type (last 4 bits)
-            pastMoves[xorBit][moveSinceReset][i][j] = (board[i][j] & 0x8F);
+            pastMoves[xorBit][moveSinceReset][i][j] = (board[i][j]);
             xorBit = xorBit ^ 1;
             if (xorBit == 0){
                 moveSinceReset++;
