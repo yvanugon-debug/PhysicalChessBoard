@@ -1,5 +1,20 @@
 #include "../engine/include/board.h"
 
+void Board::display_details(){
+    printf("=========================================\n");
+    printf("moves since reset: %d\n", moveSinceReset);
+    printf("turn: %08b\n", turn);
+    printf("selected piece position = (%d,%d)\n",currentPos.x,currentPos.y);
+    for(int i = 0; i < validMoves.size(); i++){
+        printf("(%d,%d) , ",validMoves[i].x, validMoves[i].y);
+    }
+    printf("\n");
+    printf("=========================================\n");
+
+
+}
+
+
 void Board::display_board(){
     map<uint8_t, char> pieceCode = {{pawn, 'P'}, {knight, 'N'}, {bishop, 'B'}, {rook, 'R'}, {queen, 'Q'}, {king, 'K'}};
     map<uint8_t,char> pieceColour = {{0x80, 'b'}, {0x00, 'w'}};
@@ -21,6 +36,7 @@ void Board::display_board(){
 }
 
 void Board::move_piece_game(){
+    display_details();
     char userInput;
     int userNum;
     int userX;
@@ -43,23 +59,59 @@ void Board::move_piece_game(){
             validFlag = true;
         }
     }
+    bool deselect = false;
     if (move.x == currentPos.x && move.y == currentPos.y){
         validFlag = true;
+        deselect = true;
     }
     if (validFlag == false){
-        printf("that isn't a valid move try again");
+        printf("that isn't a valid move try again\n");
         move_piece_game();
     }
-    turn = turn ^ blackMask;
+    
     move_piece(move);
-
+    if (deselect){
+        select_piece_game();
+        move_piece_game();
+    }
 
 
 }
 
-
+bool Board::is_game_end(){
+    position kingPos;
+    for (int i = 0; i < 8; i++){
+        for (int j = 0; j < 8; j++){
+            if (board[i][j] != 0 && (board[i][j] & 0x0F) == king && (board[i][j] & blackMask) == turn){
+                kingPos = {i,j};
+            }
+        }
+    }
+    if (is_checkmate(kingPos)){
+        if (turn != 0){
+            printf("checkmate white won!!\n");
+        }else{
+            printf("checkmate black won!!\n");
+        }
+        return true;
+    }else if (is_stalemate(kingPos)){
+        printf("stalmate you drew\n");
+        return true;
+    }else if (is_fifty_moves()){
+        printf("fifty moves you drew\n");
+        return true;
+    }else if(is_insufficient_material()){
+        printf("is draw by in suffecient material\n");
+        return true;
+    }else if(is_three_repeat()){
+        printf("you repeated moves draw\n");
+        return true;
+    }
+    return false;
+}
 
 void Board::select_piece_game(){
+    display_details();
     char userInput;
     int userNum;
 
@@ -86,10 +138,18 @@ void Board::select_piece_game(){
 
 void Board::game_runner(){
     //printf("when entering moves enter for example ('e4 e5')\n the first being the position the piece is currently and second the position to move to");
+    display_board();
     while (1){
-        display_board();
+        
         select_piece_game();
+        display_details();
         move_piece_game();
+        display_details();
+        display_board();
+        if (is_game_end()){
+            break;
+        }
+        display_details();
 
 
     }

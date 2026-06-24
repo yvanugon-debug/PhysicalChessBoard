@@ -2,14 +2,18 @@
 
 
 bool Board::can_capture(position target, uint8_t colour){
-    printf("entering can capture\n");
+    
     bool canCapture = false;
+    int baseNum = 1;
+    if (colour == blackMask){
+        baseNum = -1;
+    }
     
     for (int i =0; i<8; i++){
         for (int j = 0; j<8; j++){
             if (board[i][j] != 0 && (board[i][j] & blackMask) != colour){
                 if ((board[i][j] & 0x0F) == pawn){
-                    if (target.y == j+1 && (target.x == i +1 || target.x == i-1)){
+                    if (target.y == j+baseNum && (target.x == i +1 || target.x == i-1)){
                         return true;
                     }
                 }else{
@@ -34,11 +38,10 @@ bool Board::can_capture(position target, uint8_t colour){
 void Board::move_piece(position move){
     //will be true if the move is a capture or a pawn move
     bool resetFlag = false;
-
-
-    printf("moving piece\n");
+    
     if (move.x == currentPos.x && move.y == currentPos.y){
-        
+
+        printf("return to position\n");
         validMoves.clear();
         currentPos.x = 0;
         currentPos.y = 0;
@@ -89,7 +92,7 @@ void Board::move_piece(position move){
                     promote(move);
                 }
             }
-            
+        
         }
     }
     for (int i = 0; i < 8 ; i++){
@@ -97,15 +100,17 @@ void Board::move_piece(position move){
             //store the colour (first bit) and piece type (last 4 bits)
             pastMoves[xorBit][moveSinceReset][i][j] = (board[i][j]);
             xorBit = xorBit ^ 1;
-            if (xorBit == 0){
-                moveSinceReset++;
-            }
+            
         }
+    }
+    if (xorBit == 0){
+        moveSinceReset++;
     }
     if (resetFlag){
         reset_move_tracker();
     }
 
+    turn = turn ^ blackMask;
     validMoves.clear();
 }
 
@@ -265,7 +270,7 @@ vector<position> Board::valid_moves(position currentPos, MoveValidator function)
     vector<position> validMoves = {};
     this->currentPos.x = currentPos.x;
     this->currentPos.y = currentPos.y;
-    printf("validating moves\n");
+    
     
     for (int i = 0; i<8; i++){
         for (int j = 0; j < 8 ; j++){

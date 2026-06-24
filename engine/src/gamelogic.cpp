@@ -109,6 +109,7 @@ bool Board::is_three_repeat(){
     int arrayToCheck = xorBit ^ 1;
     //once turns are implemneted return to this
     //this will require taking the last element of the array and checking if 2 other positions are the same in past 50 moves
-    //once this is acheived check for the edge cases such as castling  
+    //once this is acheived check for the edge cases such as castling 
+     
     return false;
 }

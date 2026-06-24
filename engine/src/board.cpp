@@ -13,7 +13,7 @@ bool Board::select_piece(position currentPos){
     */
     //this->currentPos = &currentPos;
 
-    printf("selecting piece\n");
+    
     uint8_t piece = board[currentPos.x][currentPos.y];
     
     uint8_t pieceMask = 0x0F;
@@ -26,6 +26,9 @@ bool Board::select_piece(position currentPos){
     MoveValidator fn = pieceMoves.at(type);
     
     validMoves = valid_moves(currentPos, fn);
+    // for (int i = 0; i < validMoves.size(); i++){
+    //     printf("%d,%d\n",validMoves[i].x,validMoves[i].y);
+    // }
     
 
     return 1;
@@ -33,7 +36,9 @@ bool Board::select_piece(position currentPos){
     
 }
 
-
+Board::~Board(){
+    return;
+}
 
 
 Board::Board(){
