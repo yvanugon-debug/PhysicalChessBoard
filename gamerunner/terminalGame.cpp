@@ -60,6 +60,7 @@ void Board::move_piece_game(){
             validFlag = true;
         }
     }
+    //return piece to its position
     bool deselect = false;
     if (move.x == currentPos.x && move.y == currentPos.y){
         validFlag = true;
@@ -112,6 +113,7 @@ bool Board::is_game_end(){
 }
 
 void Board::select_piece_game(){
+    printf("entering select piece\n");
     display_details();
     char userInput;
     int userNum;
@@ -151,6 +153,8 @@ void Board::game_runner(){
         move_piece_game();
         display_details();
         display_board();
+        display_details();
+        printf("is game end\n");
         if (is_game_end()){
             break;
         }

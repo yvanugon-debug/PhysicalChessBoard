@@ -25,7 +25,8 @@ bool Board::select_piece(position currentPos){
     }
     MoveValidator fn = pieceMoves.at(type);
     
-    validMoves = valid_moves(currentPos, fn);
+    //the false means that the position of the piece will be changed due to this function
+    validMoves = valid_moves(currentPos, fn, false);
     // for (int i = 0; i < validMoves.size(); i++){
     //     printf("%d,%d\n",validMoves[i].x,validMoves[i].y);
     // }

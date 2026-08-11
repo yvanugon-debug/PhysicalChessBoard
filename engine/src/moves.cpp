@@ -112,6 +112,9 @@ void Board::move_piece(position move){
 
     turn = turn ^ blackMask;
     validMoves.clear();
+    //set piece selected to out of bounds to avoid bugs
+    currentPos.x = -1;
+    currentPos.y = -1;
 }
 
 void Board::reset_move_tracker(){
@@ -266,8 +269,10 @@ bool Board::is_move_into_check(position currentPos, position move){
     
 }
 
-vector<position> Board::valid_moves(position currentPos, MoveValidator function){
+vector<position> Board::valid_moves(position currentPos, MoveValidator function, bool savePos){
     vector<position> validMoves = {};
+    int storeX = this->currentPos.x;
+    int storeY = this->currentPos.y;
     this->currentPos.x = currentPos.x;
     this->currentPos.y = currentPos.y;
     
@@ -284,6 +289,10 @@ vector<position> Board::valid_moves(position currentPos, MoveValidator function)
                 } 
             }   
         }
+    }
+    if (savePos){
+        this->currentPos.x = storeX;
+        this->currentPos.y = storeY;
     }
     return validMoves;
 }
