@@ -3,14 +3,17 @@
 
 bool Board::is_stalemate(position kingPos){
     uint8_t colour = board[kingPos.x][kingPos.y] & blackMask;
+    //if king is capturable no stalemate
     if (can_capture(kingPos, colour)){
         return false;
     }
+    //check every position for a piece
     for (int i = 0; i< 8; i++){
         for (int j = 0; j < 8; j++){
             uint8_t piece = board[i][j];
             uint8_t type = piece & 0x0F;
             uint8_t pieceColour = piece & blackMask;
+            //if the piece is owned by the player check if it has a single valid move
             if (piece != 0 && pieceColour == colour){
                 MoveValidator fn = pieceMoves.at(type);
                 position pos = {i,j};
@@ -102,14 +105,39 @@ bool Board::is_insufficient_material(){
 
 }
 
+bool Board::is_same_board(uint8_t compare[8][8]){
+    for (int i = 0; i < 8; i++){
+        for (int j = 0; j< 8; j++){
+            if ((compare[i][j] & 0x8F) != (board[i][j] & 0x8F)){
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 bool Board::is_three_repeat(){
     if (moveSinceReset == 0){
         return false;
     }
     int arrayToCheck = xorBit ^ 1;
+    int score = 0;
+    vector<int> indexes;
     //once turns are implemneted return to this
     //this will require taking the last element of the array and checking if 2 other positions are the same in past 50 moves
     //once this is acheived check for the edge cases such as castling 
-     
+    for (int i = 0; i < moveSinceReset - 1; i++){
+        if (is_same_board(pastMoves[arrayToCheck][i])){
+            score++;
+            indexes.push_back(i);
+        }
+    }
+    int castleScore = 0;
+    position kingPos;
+    position move;
+
+    if (score >= 2){
+        return true;
+    }
     return false;
 }

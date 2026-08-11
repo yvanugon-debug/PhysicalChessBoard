@@ -36,6 +36,7 @@ void Board::display_board(){
 }
 
 void Board::move_piece_game(){
+    
     display_details();
     char userInput;
     int userNum;
@@ -122,14 +123,18 @@ void Board::select_piece_game(){
     scanf(" %d", &userNum);
     userY = userNum - 1;
     userX = (int)(userInput-'a');
+    printf("(%d,%d)\n",userX, userY);
     position piece = {userX, userY};
     if (0 > userX || 7 < userX || 0 > userY || 7 < userY){
         printf("position not on board\n");
         select_piece_game();
+        return;
     }
-    if (board[userX][userY] == 0 || (board[userX][userY] & blackMask)!= turn){
+    if (board[userX][userY] == 0 || (board[userX][userY] & blackMask) != turn){
         printf("this is not one on your pieces\n");
+        printf("%d, %d\n",currentPos.x, currentPos.y);
         select_piece_game();
+        return;
     } 
     select_piece(piece);
 }

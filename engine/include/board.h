@@ -77,6 +77,7 @@ class Board{
         bool is_insufficient_material();
         bool is_stalemate(position kingPos);
         bool is_three_repeat();
+        bool is_same_board(uint8_t compare[8][8]);
 
         bool is_checkmate(position kingPos);
         
