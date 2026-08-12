@@ -1,5 +1,15 @@
 #include "../include/board.h"
 
+string Board::board_encode(){
+    string boardCode;
+    for (int i = 0; i < 8; i++){
+        for (int j = 0; j<8; j++){
+            boardCode.push_back(board[i][j]);
+
+        }
+    }
+    return boardCode;
+}
 
 bool Board::is_stalemate(position kingPos){
     uint8_t colour = board[kingPos.x][kingPos.y] & blackMask;
@@ -128,9 +138,8 @@ bool Board::is_three_repeat(){
     //this will require taking the last element of the array and checking if 2 other positions are the same in past 50 moves
     //once this is acheived check for the edge cases such as castling 
     for (int i = 0; i < moveSinceReset - 1; i++){
-        if (is_same_board(pastMoves[arrayToCheck][i])){
+        if (pastMoveCode[arrayToCheck][i] == pastMoveCode[arrayToCheck][moveSinceReset]){
             score++;
-            indexes.push_back(i);
         }
     }
     int castleScore = 0;

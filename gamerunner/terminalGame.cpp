@@ -9,6 +9,9 @@ void Board::display_details(){
         printf("(%d,%d) , ",validMoves[i].x, validMoves[i].y);
     }
     printf("\n");
+    for (int i = 0; i < moveSinceReset; i++){
+        cout << pastMoveCode[xorBit][i] << endl;
+    }
     printf("=========================================\n");
 
 
@@ -149,16 +152,16 @@ void Board::game_runner(){
     while (1){
         
         select_piece_game();
-        display_details();
+        //display_details();
         move_piece_game();
-        display_details();
+        //display_details();
         display_board();
-        display_details();
+        //display_details();
         printf("is game end\n");
         if (is_game_end()){
             break;
         }
-        display_details();
+        //display_details();
 
 
     }

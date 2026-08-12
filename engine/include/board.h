@@ -2,6 +2,7 @@
 #include <vector>
 #include <cstdint>
 #include <map>
+#include <string>
 
 
 using namespace std;
@@ -21,6 +22,8 @@ class Board{
         //stores {0,0} if no enpassant is valid otherwise it will store the capturable square
         position enPassantPawn = {0,0};
         uint8_t pastMoves[2][50][8][8];
+        
+        string pastMoveCode[2][50];
         int xorBit = 0;
         
         int moveSinceReset = 0;
@@ -80,14 +83,7 @@ class Board{
         bool is_same_board(uint8_t compare[8][8]);
 
         bool is_checkmate(position kingPos);
-        
-        
-    
-
-        
-    
-
-
+        string board_encode();
     
 };
 
