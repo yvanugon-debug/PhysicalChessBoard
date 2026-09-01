@@ -4,9 +4,9 @@
 bool Board::can_capture(position target, uint8_t colour){
     
     bool canCapture = false;
-    int baseNum = 1;
+    int baseNum = -1;
     if (colour == blackMask){
-        baseNum = -1;
+        baseNum = 1;
     }
     
     for (int i =0; i<8; i++){
