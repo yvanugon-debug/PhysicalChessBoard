@@ -5,5 +5,5 @@ board: engine/src/board.cpp
 	./engine/outputs/board
 
 terminal: engine/src/board.cpp 
-	g++ gamerunner/terminalGame.cpp engine/src/gamelogic.cpp engine/src/main.cpp engine/src/board.cpp engine/src/moves.cpp -I engine/include -o engine/outputs/board
+	g++ terminalchess/gamerunner/terminalGame.cpp engine/src/gamelogic.cpp engine/src/main.cpp engine/src/board.cpp engine/src/moves.cpp -I engine/include -o engine/outputs/board
 	./engine/outputs/board

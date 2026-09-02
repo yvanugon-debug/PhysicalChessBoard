@@ -82,8 +82,10 @@ class Board{
         bool is_three_repeat();
         bool is_same_board(uint8_t compare[8][8]);
 
+
         bool is_checkmate(position kingPos);
         string board_encode();
+        uint8_t promotion_input(position pos);
     
 };
 

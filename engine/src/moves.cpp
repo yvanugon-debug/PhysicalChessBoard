@@ -139,34 +139,8 @@ void Board::castle(position pos, position move){
 }
 
 void Board::promote(position pos){
-    char userInput;
-    printf("to promote to a queen enter q\n");
-    printf("to promote to a knight enter k\n");
-    printf("to promote to a bishop enter b\n");
-    printf("to promote to a rook enter r\n");
-    printf("enter your result: ");
-    scanf(" %c", &userInput);
+    uint8_t piece = promotion_input(pos);
     uint8_t colour = blackMask & board[pos.x][pos.y];
-    uint8_t piece;
-
-    switch(userInput){
-        case ('q'):
-            piece = queen;
-            break;
-        case ('r'):
-            piece =rook;
-            break;
-        case ('b'):
-            piece = bishop;
-            break;
-        case ('k'):
-            piece = knight;
-            break;
-        default:
-            printf("invalid input\n");
-            promote(pos);
-            return;
-    };
     piece = piece | colour;
     piece = piece | movedMask;
     board[pos.x][pos.y]  = piece;
