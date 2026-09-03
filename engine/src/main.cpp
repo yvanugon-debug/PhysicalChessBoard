@@ -1,4 +1,5 @@
 #include "../include/board.h"
+#include "../include/gamerunner.h"
 
 
 int main(){
@@ -6,7 +7,8 @@ int main(){
     
     Board test = Board();
     test.display_board();
-    test.game_runner();
+    GameRunner runner = GameRunner(test);
+    runner.game_runner();
 
     // test.display_board();
     // position knight = {3,1};

@@ -1,9 +1,15 @@
 #include "../include/board.h"
 
+uint8_t Board::get_piece(position pos){
+    return board[pos.x][pos.y];
+}
+
+vector<position> Board::get_valid_moves(){
+    return validMoves;
+}
 
 
-
-bool Board::select_piece(position currentPos){
+void Board::select_piece(position currentPos){
     /*
     Generate all the legal moves of a selected piece
 
@@ -11,7 +17,7 @@ bool Board::select_piece(position currentPos){
 
     @return: 1 if was successful and 0 if not
     */
-    //this->currentPos = &currentPos;
+    
 
     
     uint8_t piece = board[currentPos.x][currentPos.y];
@@ -21,18 +27,13 @@ bool Board::select_piece(position currentPos){
     uint8_t type = piece & pieceMask;
     //adds the selected moves in to the allowed moves vector in the board class
     if (type == 0){
-        return false;
+        return;
     }
     MoveValidator fn = pieceMoves.at(type);
     
     //the false means that the position of the piece will be changed due to this function
     validMoves = valid_moves(currentPos, fn, false);
-    // for (int i = 0; i < validMoves.size(); i++){
-    //     printf("%d,%d\n",validMoves[i].x,validMoves[i].y);
-    // }
-    
-
-    return 1;
+   
 
     
 }

@@ -1,4 +1,5 @@
 #include "../include/board.h"
+#include "../include/gamerunner.h"
 
 
 bool Board::can_capture(position target, uint8_t colour){
@@ -35,30 +36,30 @@ bool Board::can_capture(position target, uint8_t colour){
 }
 
 
-void Board::move_piece(position move){
+void Board::move_piece(position move, position selectedPos){
     //will be true if the move is a capture or a pawn move
     bool resetFlag = false;
     
-    if (move.x == currentPos.x && move.y == currentPos.y){
+    if (move.x == selectedPos.x && move.y == selectedPos.y){
 
         printf("return to position\n");
         validMoves.clear();
-        currentPos.x = 0;
-        currentPos.y = 0;
+        selectedPos.x = 0;
+        selectedPos.y = 0;
         return;
     }
-    if (board[move.x][move.y] != 0 || (board[currentPos.x][currentPos.y] & 0x0F) == pawn){
+    if (board[move.x][move.y] != 0 || (board[selectedPos.x][selectedPos.y] & 0x0F) == pawn){
         moveSinceReset = 0;
     }
     
 
     //deal with enpassant capture
     int step = 1;
-    if ((board[currentPos.x][currentPos.y] & blackMask) == blackMask){
+    if ((board[selectedPos.x][selectedPos.y] & blackMask) == blackMask){
         step = -1;
     }
     //deletes the pawn taken in enpassant
-    if (enPassantPawn.y == move.y && enPassantPawn.x == move.x && (0x0F &board[currentPos.x][currentPos.y]) == pawn){ 
+    if (enPassantPawn.y == move.y && enPassantPawn.x == move.x && (0x0F &board[selectedPos.x][selectedPos.y]) == pawn){ 
         resetFlag = true;
         board[enPassantPawn.x][enPassantPawn.y - step] = 0;
     }
@@ -69,29 +70,29 @@ void Board::move_piece(position move){
 
         
         if (validMoves[i].x == move.x && validMoves[i].y == move.y){
-            if (board[move.x][move.y] != 0 || (board[currentPos.x][currentPos.y] & 0x0F) == pawn){
+            if (board[move.x][move.y] != 0 || (board[selectedPos.x][selectedPos.y] & 0x0F) == pawn){
                 resetFlag = true;
             }
             
-            if (abs(move.y - currentPos.y) == 2 && (board[currentPos.x][currentPos.y] & 0x0F) == pawn){
+            if (abs(move.y - selectedPos.y) == 2 && (board[selectedPos.x][selectedPos.y] & 0x0F) == pawn){
                 //this will store the empty square that is capturable
                 enPassantPawn = {move.x, move.y - step};
             }
             //apply castling
-            if (((board[currentPos.x][currentPos.y])& 0x0F) == king && abs(move.x-currentPos.x) == 2){
-                castle(currentPos, move);
+            if (((board[selectedPos.x][selectedPos.y])& 0x0F) == king && abs(move.x-selectedPos.x) == 2){
+                castle(selectedPos, move);
             }
             
             //apply has moved mask so that it is no longer considered for double pawn moves or castling
-            board[currentPos.x][currentPos.y] = movedMask | board[currentPos.x][currentPos.y];
-            board[move.x][move.y] = board[currentPos.x][currentPos.y];
-            board[currentPos.x][currentPos.y] = 0;
+            board[selectedPos.x][selectedPos.y] = movedMask | board[selectedPos.x][selectedPos.y];
+            board[move.x][move.y] = board[selectedPos.x][selectedPos.y];
+            board[selectedPos.x][selectedPos.y] = 0;
             
-            if ((board[move.x][move.y] & 0x0F) == pawn){
-                if (move.y == 0 || move.y == 7){
-                    promote(move);
-                }
-            }
+            // if ((board[move.x][move.y] & 0x0F) == pawn){
+            //     if (move.y == 0 || move.y == 7){
+            //         promote(move);
+            //     }
+            // }
         
         }
     }
@@ -114,9 +115,6 @@ void Board::move_piece(position move){
 
     turn = turn ^ blackMask;
     validMoves.clear();
-    //set piece selected to out of bounds to avoid bugs
-    currentPos.x = -1;
-    currentPos.y = -1;
 }
 
 void Board::reset_move_tracker(){
@@ -138,10 +136,10 @@ void Board::castle(position pos, position move){
 
 }
 
-void Board::promote(position pos){
-    uint8_t piece = promotion_input(pos);
+void Board::promote(position pos, uint8_t chosenPiece){
+    
     uint8_t colour = blackMask & board[pos.x][pos.y];
-    piece = piece | colour;
+    uint8_t piece = chosenPiece | colour;
     piece = piece | movedMask;
     board[pos.x][pos.y]  = piece;
 
@@ -247,10 +245,10 @@ bool Board::is_move_into_check(position currentPos, position move){
 
 vector<position> Board::valid_moves(position currentPos, MoveValidator function, bool savePos){
     vector<position> validMoves = {};
-    int storeX = this->currentPos.x;
-    int storeY = this->currentPos.y;
-    this->currentPos.x = currentPos.x;
-    this->currentPos.y = currentPos.y;
+    // int storeX = this->currentPos.x;
+    // int storeY = this->currentPos.y;
+    // this->currentPos.x = currentPos.x;
+    // this->currentPos.y = currentPos.y;
     
     
     for (int i = 0; i<8; i++){
@@ -266,10 +264,10 @@ vector<position> Board::valid_moves(position currentPos, MoveValidator function,
             }   
         }
     }
-    if (savePos){
-        this->currentPos.x = storeX;
-        this->currentPos.y = storeY;
-    }
+    // if (savePos){
+    //     this->currentPos.x = storeX;
+    //     this->currentPos.y = storeY;
+    // }
     return validMoves;
 }
 

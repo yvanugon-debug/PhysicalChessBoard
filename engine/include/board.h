@@ -16,13 +16,13 @@ typedef struct position{
 class Board{
     private:
         uint8_t board[8][8];
+        
         vector<position> validMoves = {};
         //required for when a piece is selescted so that it can be deselected detect a move to the currentPos
-        position currentPos;
+        //position currentPos;
         //stores {0,0} if no enpassant is valid otherwise it will store the capturable square
         position enPassantPawn = {0,0};
         uint8_t pastMoves[2][50][8][8];
-        
         string pastMoveCode[2][50];
         int xorBit = 0;
         
@@ -31,6 +31,9 @@ class Board{
         
 
     public:
+        vector<position> get_valid_moves();
+        uint8_t get_piece(position pos);
+        
         void reset_move_tracker();
         using MoveValidator = bool(Board::*)(position,position);
         static constexpr uint8_t movedMask = 0x40;
@@ -44,7 +47,7 @@ class Board{
         Board();
         ~Board();
         void display_details();
-        bool select_piece(position currentPos);
+        void select_piece(position currentPos);
         vector<position> valid_moves(position currentPos, MoveValidator funct, bool savePos);
         bool is_valid_pawn_move(position currentPos, position move);
         bool is_valid_knight_move(position currentPos, position move);
@@ -52,10 +55,10 @@ class Board{
         bool is_valid_rook_move(position currentPos, position move);
         bool is_valid_queen_move(position currentPos, position move);
         bool is_valid_king_move(position currentPos, position move);
-        void move_piece(position move);
+        void move_piece(position move, position selectedPos);
         bool is_valid_enpassant(position currentPos, position move);
         bool is_valid_castle(position currentPos, position move);
-        void promote(position pos);
+        void promote(position pos, uint8_t chosenPiece);
         void castle(position pos, position move);
         bool is_same_colour(uint8_t piece1, uint8_t piece2);
         bool is_inbounds(position move);
@@ -68,9 +71,9 @@ class Board{
                                                     {rook, &Board::is_valid_rook_move}, 
                                                     {queen ,&Board::is_valid_queen_move}};
         void display_board();
-        void game_runner();
-        void select_piece_game();
-        void move_piece_game();
+        
+        
+       
 
         uint8_t turn = 0;
         
@@ -85,7 +88,8 @@ class Board{
 
         bool is_checkmate(position kingPos);
         string board_encode();
-        uint8_t promotion_input(position pos);
+        
+        
     
 };
 
