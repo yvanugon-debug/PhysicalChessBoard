@@ -42,7 +42,7 @@ void Board::move_piece(position move, position selectedPos){
     
     if (move.x == selectedPos.x && move.y == selectedPos.y){
 
-        printf("return to position\n");
+        
         validMoves.clear();
         selectedPos.x = 0;
         selectedPos.y = 0;
@@ -65,11 +65,12 @@ void Board::move_piece(position move, position selectedPos){
     }
     enPassantPawn = {0,0};
     
-    
+    bool isValid = false;
     for (int i = 0; i < validMoves.size(); i++){
 
         
         if (validMoves[i].x == move.x && validMoves[i].y == move.y){
+            isValid = true;
             if (board[move.x][move.y] != 0 || (board[selectedPos.x][selectedPos.y] & 0x0F) == pawn){
                 resetFlag = true;
             }
@@ -96,24 +97,26 @@ void Board::move_piece(position move, position selectedPos){
         
         }
     }
-    pastMoveCode[xorBit][moveSinceReset] = board_encode();
-    xorBit = xorBit ^ 1;
-    // for (int i = 0; i < 8 ; i++){
-    //     for(int j = 0; j< 8; j++){
-    //         //store the colour (first bit) and piece type (last 4 bits)
-    //         pastMoves[xorBit][moveSinceReset][i][j] = (board[i][j]);
-    //         xorBit = xorBit ^ 1;
-            
-    //     }
-    // }
-    if (xorBit == 0){
-        moveSinceReset++;
-    }
-    if (resetFlag){
-        reset_move_tracker();
-    }
+    if (isValid){
+        pastMoveCode[xorBit][moveSinceReset] = board_encode();
+        xorBit = xorBit ^ 1;
+        // for (int i = 0; i < 8 ; i++){
+        //     for(int j = 0; j< 8; j++){
+        //         //store the colour (first bit) and piece type (last 4 bits)
+        //         pastMoves[xorBit][moveSinceReset][i][j] = (board[i][j]);
+        //         xorBit = xorBit ^ 1;
+                
+        //     }
+        // }
+        if (xorBit == 0){
+            moveSinceReset++;
+        }
+        if (resetFlag){
+            reset_move_tracker();
+        }
 
-    turn = turn ^ blackMask;
+        turn = turn ^ blackMask;
+    }
     validMoves.clear();
 }
 
@@ -243,7 +246,7 @@ bool Board::is_move_into_check(position currentPos, position move){
     
 }
 
-vector<position> Board::valid_moves(position currentPos, MoveValidator function, bool savePos){
+vector<position> Board::valid_moves(position currentPos, MoveValidator function){
     vector<position> validMoves = {};
     // int storeX = this->currentPos.x;
     // int storeY = this->currentPos.y;

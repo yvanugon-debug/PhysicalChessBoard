@@ -32,7 +32,7 @@ void Board::select_piece(position currentPos){
     MoveValidator fn = pieceMoves.at(type);
     
     //the false means that the position of the piece will be changed due to this function
-    validMoves = valid_moves(currentPos, fn, false);
+    validMoves = valid_moves(currentPos, fn);
    
 
     

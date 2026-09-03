@@ -28,7 +28,7 @@ bool Board::is_stalemate(position kingPos){
                 MoveValidator fn = pieceMoves.at(type);
                 position pos = {i,j};
                 //the true saves the position
-                if (valid_moves(pos, fn, true).size() != 0){
+                if (valid_moves(pos, fn).size() != 0){
                     return false;
 
                 }
@@ -54,7 +54,7 @@ bool Board::is_checkmate(position kingPos){
             if (piece != 0 && pieceColour == colour){
                 MoveValidator fn = pieceMoves.at(type);
                 position pos = {i,j};
-                if (valid_moves(pos, fn, true).size() != 0){
+                if (valid_moves(pos, fn).size() != 0){
                     return false;
 
                 }

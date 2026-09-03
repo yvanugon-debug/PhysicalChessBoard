@@ -48,7 +48,7 @@ class Board{
         ~Board();
         void display_details();
         void select_piece(position currentPos);
-        vector<position> valid_moves(position currentPos, MoveValidator funct, bool savePos);
+        vector<position> valid_moves(position currentPos, MoveValidator funct);
         bool is_valid_pawn_move(position currentPos, position move);
         bool is_valid_knight_move(position currentPos, position move);
         bool is_valid_bishop_move(position currentPos, position move);
