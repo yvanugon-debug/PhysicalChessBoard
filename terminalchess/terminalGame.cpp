@@ -52,17 +52,19 @@ uint8_t GameRunner::promotion_input(position pos){
 
 }
 
-void Board::display_board(){
-    map<uint8_t, char> pieceCode = {{pawn, 'P'}, {knight, 'N'}, {bishop, 'B'}, {rook, 'R'}, {queen, 'Q'}, {king, 'K'}};
+void GameRunner::display_board(){
+    map<uint8_t, char> pieceCode = {{board.pawn, 'P'}, {board.knight, 'N'}, {board.bishop, 'B'}, {board.rook, 'R'}, {board.queen, 'Q'}, {board.king, 'K'}};
     map<uint8_t,char> pieceColour = {{0x80, 'b'}, {0x00, 'w'}};
     printf("\n  a  b  c  d  e  f  g  h");
     for (int i = 0; i < 8; i++){
         printf("\n%d", i+1);
         for (int j =0; j< 8; j++){
-            if (board[j][i] == 0){
+            position pos = {j,i};
+            uint8_t piece = board.get_piece(pos);
+            if (piece == 0){
                 printf("   ");
             }else{
-                printf(" %c%c",pieceCode.at(board[j][i] & 0x0F),pieceColour.at(board[j][i] & blackMask));
+                printf(" %c%c",pieceCode.at(piece & 0x0F),pieceColour.at(piece & board.blackMask));
             }
         }
         //printf("\n%d  ", i+1);
@@ -196,7 +198,7 @@ void GameRunner::game_runner(){
         //display_details();
         //display_board();
         //display_details();
-        board.display_board();
+        display_board();
         printf("is game end\n");
         if (board.is_game_end()){
             break;

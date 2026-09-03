@@ -70,7 +70,7 @@ class Board{
                                                     {bishop,&Board::is_valid_bishop_move}, 
                                                     {rook, &Board::is_valid_rook_move}, 
                                                     {queen ,&Board::is_valid_queen_move}};
-        void display_board();
+        //void display_board();
         
         
        

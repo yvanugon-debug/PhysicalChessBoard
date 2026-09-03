@@ -21,7 +21,7 @@ class GameRunner{
         uint8_t promotion_input(position pos);
         void move_piece_game();
         void select_piece_game();
-        //void display_board();
+        void display_board();
 
 
 };
