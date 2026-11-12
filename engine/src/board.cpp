@@ -8,6 +8,13 @@ vector<position> Board::get_valid_moves(){
     return validMoves;
 }
 
+void Board::add_history(){
+    //board encode is a string that essentially converts bits to chars for the string
+    printf("\nxor bit: %d, entry: %d",xorBit,moveSinceReset/2);
+    pastMoveCode[xorBit][moveSinceReset/2] = board_encode();
+    xorBit = xorBit ^ 1;
+}
+
 
 void Board::select_piece(position currentPos){
     /*
@@ -75,5 +82,5 @@ Board::Board(){
     board[4][0] = king;
     board[4][7] = king | blackMask;
 
-    
+    //pastMoveCode[0][0] = board_encode
 }

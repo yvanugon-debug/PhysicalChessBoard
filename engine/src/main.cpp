@@ -6,6 +6,7 @@ int main(){
 
     
     Board test = Board();
+    printf("%ld\n",sizeof(test) + sizeof(GameRunner));
     
     GameRunner runner = GameRunner(test);
     runner.display_board();

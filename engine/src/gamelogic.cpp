@@ -4,10 +4,11 @@ string Board::board_encode(){
     string boardCode;
     for (int i = 0; i < 8; i++){
         for (int j = 0; j<8; j++){
-            boardCode.push_back(board[i][j]);
+            boardCode.push_back(board[i][j] & 0x87);
 
         }
     }
+ 
     return boardCode;
 }
 
@@ -66,7 +67,7 @@ bool Board::is_checkmate(position kingPos){
 }
 
 bool Board::is_fifty_moves(){
-    return (moveSinceReset == 50);
+    return (moveSinceReset == 100);
 
 }
 
@@ -127,20 +128,24 @@ bool Board::is_same_board(uint8_t compare[8][8]){
     return true;
 }
 
+
+
 bool Board::is_three_repeat(){
     if (moveSinceReset == 0){
         return false;
     }
-    int arrayToCheck = xorBit ^ 1;
+    int arrayToCheck = xorBit^1;
     int score = 0;
     vector<int> indexes;
     //once turns are implemneted return to this
     //this will require taking the last element of the array and checking if 2 other positions are the same in past 50 moves
     //once this is acheived check for the edge cases such as castling 
-    for (int i = 0; i < moveSinceReset - 1; i++){
-        if (pastMoveCode[arrayToCheck][i] == pastMoveCode[arrayToCheck][moveSinceReset]){
+    
+    for (int i = 0; i < (moveSinceReset-1)/2; i++){
+        if (pastMoveCode[arrayToCheck][i] == pastMoveCode[arrayToCheck][(moveSinceReset)/2]){
             score++;
         }
+        printf("score: %d, index: %d\n",score,i);
     }
     int castleScore = 0;
     position kingPos;

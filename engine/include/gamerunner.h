@@ -22,6 +22,7 @@ class GameRunner{
         void move_piece_game();
         void select_piece_game();
         void display_board();
+        void add_history_game();
 
 
 };

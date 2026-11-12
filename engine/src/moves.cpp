@@ -1,5 +1,6 @@
 #include "../include/board.h"
 #include "../include/gamerunner.h"
+#include <iostream>
 
 
 bool Board::can_capture(position target, uint8_t colour){
@@ -48,9 +49,7 @@ void Board::move_piece(position move, position selectedPos){
         selectedPos.y = 0;
         return;
     }
-    if (board[move.x][move.y] != 0 || (board[selectedPos.x][selectedPos.y] & 0x0F) == pawn){
-        moveSinceReset = 0;
-    }
+    
     
 
     //deal with enpassant capture
@@ -89,32 +88,15 @@ void Board::move_piece(position move, position selectedPos){
             board[move.x][move.y] = board[selectedPos.x][selectedPos.y];
             board[selectedPos.x][selectedPos.y] = 0;
             
-            // if ((board[move.x][move.y] & 0x0F) == pawn){
-            //     if (move.y == 0 || move.y == 7){
-            //         promote(move);
-            //     }
-            // }
+            
         
         }
     }
+    if (resetFlag){
+        reset_move_tracker();
+    }
     if (isValid){
-        pastMoveCode[xorBit][moveSinceReset] = board_encode();
-        xorBit = xorBit ^ 1;
-        // for (int i = 0; i < 8 ; i++){
-        //     for(int j = 0; j< 8; j++){
-        //         //store the colour (first bit) and piece type (last 4 bits)
-        //         pastMoves[xorBit][moveSinceReset][i][j] = (board[i][j]);
-        //         xorBit = xorBit ^ 1;
-                
-        //     }
-        // }
-        if (xorBit == 0){
-            moveSinceReset++;
-        }
-        if (resetFlag){
-            reset_move_tracker();
-        }
-
+        moveSinceReset++;
         turn = turn ^ blackMask;
     }
     validMoves.clear();

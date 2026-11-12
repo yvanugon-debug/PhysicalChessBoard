@@ -123,6 +123,10 @@ void GameRunner::move_piece_game(){
 
 }
 
+void GameRunner::add_history_game(){
+    board.add_history();
+}
+
 bool Board::is_game_end(){
     position kingPos;
     for (int i = 0; i < 8; i++){
@@ -191,6 +195,12 @@ void GameRunner::game_runner(){
     //printf("when entering moves enter for example ('e4 e5')\n the first being the position the piece is currently and second the position to move to");
     //display_board();
     while (1){
+        add_history_game();
+        display_board();
+        printf("is game end\n");
+        if (board.is_game_end()){
+            break;
+        }
         
         select_piece_game();
         //display_details();
@@ -198,11 +208,7 @@ void GameRunner::game_runner(){
         //display_details();
         //display_board();
         //display_details();
-        display_board();
-        printf("is game end\n");
-        if (board.is_game_end()){
-            break;
-        }
+        
         //display_details();
 
 
