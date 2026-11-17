@@ -1,8 +1,12 @@
 #pragma once
+#include "../include/board.h"
+#include "../include/gamerunner.h"
+
 #include <Arduino.h>
 
 
-#define HALL_COL_PIN[8] {1,2,3,4,5,6,7,8}
+
+constexpr int HALL_COL_PIN[8] = {1,2,3,4,5,6,7,8};
 
 
 
@@ -15,5 +19,5 @@ void GameRunner::read_row(int rowNum){
     }
     uint64_t rowClear = ~(0xFF<<(8*rowNum));
     boardRead &= rowClear;
-    boardRead |= (unit64_t)rowLayout<<(8*rowNum); 
+    boardRead |= (uint64_t)rowLayout<<(8*rowNum); 
 }

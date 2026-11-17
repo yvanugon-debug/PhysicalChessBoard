@@ -5,7 +5,7 @@
 #include <string>
 
 
-using namespace std;
+//using namespace std;
 
 typedef struct position{
     int x;
@@ -17,21 +17,24 @@ class Board{
     private:
         uint8_t board[8][8];
         
-        vector<position> validMoves = {};
+        std::vector<position> validMoves = {};
         //required for when a piece is selescted so that it can be deselected detect a move to the currentPos
         //position currentPos;
         //stores {0,0} if no enpassant is valid otherwise it will store the capturable square
         position enPassantPawn = {0,0};
         
-        string pastMoveCode[2][50];
+        std::string pastMoveCode[2][50];
         int xorBit = 0;
         
         int moveSinceReset = 0;
+        uint64_t boardDisplayBits = 0;
+        int boardDisplayRow = 0;
 
         
 
     public:
-        vector<position> get_valid_moves();
+        uint64_t get_layout();
+        std::vector<position> get_valid_moves();
         uint8_t get_piece(position pos);
         void add_history();
         void reset_move_tracker();
@@ -48,7 +51,7 @@ class Board{
         ~Board();
         void display_details();
         void select_piece(position currentPos);
-        vector<position> valid_moves(position currentPos, MoveValidator funct);
+        std::vector<position> valid_moves(position currentPos, MoveValidator funct);
         bool is_valid_pawn_move(position currentPos, position move);
         bool is_valid_knight_move(position currentPos, position move);
         bool is_valid_bishop_move(position currentPos, position move);
@@ -64,7 +67,7 @@ class Board{
         bool is_inbounds(position move);
         bool can_capture(position target, uint8_t colour);
         bool is_move_into_check(position currentPos, position move);
-        map<uint8_t, MoveValidator> pieceMoves = {  {pawn ,&Board::is_valid_pawn_move},
+        std::map<uint8_t, MoveValidator> pieceMoves = {  {pawn ,&Board::is_valid_pawn_move},
                                                     {knight,&Board::is_valid_knight_move}, 
                                                     {king, &Board::is_valid_king_move},
                                                     {bishop,&Board::is_valid_bishop_move}, 
@@ -87,7 +90,8 @@ class Board{
 
 
         bool is_checkmate(position kingPos);
-        string board_encode();
+        std::string board_encode();
+        void display_board();
         
         
     

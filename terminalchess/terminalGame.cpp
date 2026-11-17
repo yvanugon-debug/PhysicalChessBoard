@@ -48,7 +48,7 @@ uint8_t GameRunner::promotion_input(position pos){
              
             return promotion_input(pos);
     };
-    return piece;
+    return piece | colour;
 
 }
 
@@ -74,7 +74,7 @@ void GameRunner::display_board(){
 
 }
 
-void GameRunner::move_piece_game(){
+bool GameRunner::move_piece_game(){
     
     //display_details();
     char userInput;
@@ -119,6 +119,7 @@ void GameRunner::move_piece_game(){
         select_piece_game();
         move_piece_game();
     }
+    return false;
 
 
 }

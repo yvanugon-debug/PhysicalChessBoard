@@ -4,7 +4,7 @@ string Board::board_encode(){
     string boardCode;
     for (int i = 0; i < 8; i++){
         for (int j = 0; j<8; j++){
-            boardCode.push_back(board[i][j] & 0x87);
+            boardCode.push_back(board[i][j] & 0x8F);
 
         }
     }
