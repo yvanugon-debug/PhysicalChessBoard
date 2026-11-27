@@ -9,9 +9,9 @@ GameRunner runner(board);
 void IRAM_ATTR onTimer() {
   //Serial.println("interrupt game");
   board.display_board();
-  runner.check_draw_agreement();
-  runner.check_resign();
-
+  //runner.check_draw_agreement();
+  //runner.check_resign();
+  //runner.display_IO();
 }
 
 void initialise_pins();

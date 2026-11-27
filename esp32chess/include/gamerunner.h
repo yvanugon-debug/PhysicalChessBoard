@@ -14,6 +14,7 @@ class GameRunner{
         //a referance to the board
         uint8_t IOLight = 0;
         uint8_t buttonsPressed = 0;
+
         Board& board;
         position selectedPos;
         uint64_t boardRead;
@@ -31,6 +32,7 @@ class GameRunner{
         void add_history_game();
         void check_draw_agreement();
         void check_resign();
+        void display_IO();
 
 
 };

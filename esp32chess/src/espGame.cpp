@@ -19,7 +19,7 @@ void GameRunner::add_history_game(){
 }
 
 uint8_t GameRunner::promotion_input(position pos){
-    uint8_t pieces = [board.queen,board.rook,board.bishop,board.knight];
+    uint8_t pieces[] = {board.queen,board.rook,board.bishop,board.knight};
     int index = 0;
     bool inputGiven = false;
     uint8_t colour = board.blackMask & board.get_piece(pos);
@@ -30,12 +30,12 @@ uint8_t GameRunner::promotion_input(position pos){
         shift = 0;
     }
     
-    uint8_t prevResponce = read_buttons();
+    uint8_t prevResponce = buttonsPressed;
     uint8_t responce;
     uint8_t cycleMask = 0x02;
     uint8_t confirmMask = 0x01;
     while (!inputGiven){
-        responce = read_buttons();
+        responce = buttonsPressed;
         
         responce = prevResponce;
         responce = responce << shift;
@@ -46,8 +46,8 @@ uint8_t GameRunner::promotion_input(position pos){
             if (index >=4){
                 index = 0;
             }
-        }else if(responce & confirmMask){
-            return pieces[index];
+        }else if(responce & confirmMask || (board.gameDraw || board.gameResign)){
+            return (pieces[index]);
         }
 
 
@@ -119,7 +119,12 @@ bool GameRunner::move_piece_game(){
     currentLayout ^= selPiece;
     Serial.printf("%d,%d",selectedPos.x,selectedPos.y);
     while (pieceMove){
-
+        //exit if game has ended
+        if (board.gameDraw || board.gameResign) {
+            Serial.println("draw or resign");
+            Serial.printf("resign %d, draw %d",board.gameDraw,board.gameResign);
+            return false;
+        }
         read_board();
         uint64_t moveMask = currentLayout^boardRead;
         if (boardRead != currentLayout){
@@ -152,6 +157,12 @@ void GameRunner::select_piece_game(){
     Serial.println("select piece game");
     int pieceSelect = 1;
     while(pieceSelect){
+        //exit if game has ended
+        if (board.gameDraw || board.gameResign) {
+            Serial.println("draw or resign");
+            Serial.printf("idk resign %d, draw %d",board.gameDraw,board.gameResign);
+            return;
+        }
         read_board();
         uint64_t currentLayout = board.get_layout();
         Serial.printf("board layout: %016llx\n",(unsigned long long)currentLayout);
@@ -227,7 +238,18 @@ bool Board::is_game_end(){
             }
         }
     }
-    if (is_checkmate(kingPos)){
+    if (gameDraw){
+        boardDisplayBits = 0;
+        
+    } else if (gameResign){
+        //distinguish between white and black resign
+        if (gameResign >> 7){
+            boardDisplayBits = 0;
+        }else{
+            boardDisplayBits = 0;
+        }
+    }
+    else if (is_checkmate(kingPos)){
         if (turn != 0){
             boardDisplayBits = 0;
         }else{

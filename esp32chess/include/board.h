@@ -33,7 +33,9 @@ class Board{
         
 
     public:
-    void set_bits(std::vector<position> squares);
+        volatile bool gameDraw = 0;
+        volatile uint8_t gameResign = 0;
+        void set_bits(std::vector<position> squares);
         uint64_t get_layout();
         std::vector<position> get_valid_moves();
         uint8_t get_piece(position pos);
