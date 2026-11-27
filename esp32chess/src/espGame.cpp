@@ -214,10 +214,12 @@ void GameRunner::game_runner(){
     bool moveMade = true;
     while (1){
         Serial.println("game running...");
+        
         if (moveMade) {
             std::vector<position> empty;
             board.set_bits(empty);
             add_history_game();
+            buttonsPressed = 0;
         };
         
         if (board.is_game_end()){

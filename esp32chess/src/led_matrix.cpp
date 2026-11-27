@@ -22,7 +22,7 @@ void GameRunner::check_draw_agreement(){
 
     if (drawMask & buttonRead){
         IOLight |= drawMask & buttonRead;
-        board.gameDraw = (drawMask == (drawMask & buttonRead));
+        board.gameDraw = (drawMask == (drawMask & IOLight));
     }
 }
 
@@ -42,9 +42,13 @@ void initialise_pins(){
     pinMode(HALL_DATA,OUTPUT);
     pinMode(HALL_SRCLK,OUTPUT);
     pinMode(HALL_RCLK,OUTPUT);
+    pinMode(BUTTON_DATA,OUTPUT);
+    pinMode(BUTTON_RCLK,OUTPUT);
+    pinMode(BUTTON_SRCLK,OUTPUT);
     for (int i = 0; i<8;i++){
         pinMode(HALL_ROW_PIN[i],INPUT_PULLUP);
     }
+    pinMode(BUTTON_READ,INPUT_PULLDOWN);
 }
 
 
