@@ -16,11 +16,12 @@ class GameRunner{
         position selectedPos;
         uint64_t boardRead;
         uint64_t selPiece;
+        int rowNum = 0;
     public:
         //constructor
         GameRunner(Board& b) : board(b){}
         void game_runner();
-        void read_row(int rowNum);
+        void read_row();
         uint8_t promotion_input(position pos);
         bool move_piece_game();
         void select_piece_game();

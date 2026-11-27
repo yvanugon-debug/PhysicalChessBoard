@@ -12,20 +12,25 @@ using namespace std;
 class GameRunner{
     private:
         //a referance to the board
+        uint8_t IOLight = 0;
+        uint8_t buttonsPressed = 0;
         Board& board;
         position selectedPos;
         uint64_t boardRead;
         uint64_t selPiece;
+        int rowNum = 0;
     public:
         //constructor
         GameRunner(Board& b) : board(b){}
         void game_runner();
-        void read_row(int rowNum);
+        void read_board();
         uint8_t promotion_input(position pos);
         bool move_piece_game();
         void select_piece_game();
-        void display_board();
+        uint8_t read_buttons();
         void add_history_game();
+        void check_draw_agreement();
+        void check_resign();
 
 
 };

@@ -2,9 +2,31 @@
 #include <Arduino.h>
 #include "../include/board.h"
 #include "../include/gamerunner.h"
-#define LED_CLK 17
-#define LED_STRCLK 18
-#define LED_DATA 19
+#define LED_CLK 2
+#define LED_SRCLK 4
+#define LED_DATA 15
+constexpr int HALL_ROW_PIN[8] = {13,12,14,27,26,25,33,32};
+#define HALL_DATA 16
+#define HALL_SRCLK 5
+#define HALL_RCLK 17
+#define BUTTON_DATA 33
+#define BUTTON_RCLK 32
+#define BUTTON_SRCLK 14
+#define BUTTON_READ 18
+
+
+void initialise_pins(){
+    pinMode(LED_CLK,OUTPUT);
+    pinMode(LED_SRCLK,OUTPUT);
+    pinMode(LED_DATA,OUTPUT);
+    pinMode(HALL_DATA,OUTPUT);
+    pinMode(HALL_SRCLK,OUTPUT);
+    pinMode(HALL_RCLK,OUTPUT);
+    for (int i = 0; i<8;i++){
+        pinMode(HALL_ROW_PIN[i],INPUT_PULLUP);
+    }
+}
+
 
 void shift_register(int dataVal, int dataPin, int strclk){
     digitalWrite(dataPin, dataVal);
@@ -12,18 +34,72 @@ void shift_register(int dataVal, int dataPin, int strclk){
     digitalWrite(strclk,0);
 }
 
+void GameRunner::read_board(){
+    //reads the row and puts it into stored values of board read
+    for (int rowNum = 0; rowNum < 8; rowNum++){
+        uint8_t rowLayout = 0;
+        for (int i = 0; i < 8; i++){
+            shift_register(0,HALL_DATA,HALL_SRCLK);
+        }
+        digitalWrite(HALL_RCLK,1);
+        digitalWrite(HALL_RCLK,0);
+        delay(10);
+        for (int i = 0; i < 8; i++){
+            shift_register(rowNum == i, HALL_DATA, HALL_SRCLK);
+        }
+        digitalWrite(HALL_RCLK,1);
+        digitalWrite(HALL_RCLK,0);
+        delay(10);
+
+
+        for (int i = 0; i < 8; i++){
+            rowLayout |= digitalRead(HALL_ROW_PIN[i])<<(7-i);
+        }
+        uint64_t rowClear = ~(0xFFULL<<(8*rowNum));
+        boardRead &= rowClear;
+        boardRead |= (uint64_t)(~rowLayout)<<(8*rowNum); 
+    }
+    
+    
+}
+
+uint8_t GamerRunner::read_buttons(){
+  uint8_t buttonSel = 1;
+  uint8_t buttonPress = 0;
+  for (int i = 0; i < 8; i++){
+    uint8_t sel = 1;
+    for(int j = 0; j < 8; j++){
+      shift_register(0,BUTTON_DATA,BUTTON_SRCLK);
+    }
+    digitalWrite(BUTTON_RCLK,1);
+    digitalWrite(BUTTON_RCLK,0);
+    delay(10);
+    for(int j = 0; j < 8; j++){
+      shift_register((sel == buttonSel),BUTTON_DATA,BUTTON_SRCLK);
+      sel = sel << 1;
+    }
+    digitalWrite(BUTTON_RCLK,1);
+    digitalWrite(BUTTON_RCLK,0);
+    if (!digitalRead(BUTTON_READ)){
+      buttonPress |= buttonSel;
+    }
+    buttonSel = buttonSel << 1;
+  }
+  return buttonPress;
+}
+
 void Board::display_board(){
     for (int i = 0; i< 8; i++){
         if (i == boardDisplayRow){
-            shift_register(1,LED_DATA,LED_STRCLK);
+            shift_register(1,LED_DATA,LED_SRCLK);
         }
         else{
-            shift_register(0,LED_DATA,LED_STRCLK);
+            shift_register(0,LED_DATA,LED_SRCLK);
         }
     }
     uint8_t bitMask = 1;
     for (int i = 0; i < 8; i++){
-        shift_register((boardDisplayBits>>boardDisplayRow*8) & bitMask, LED_DATA,LED_STRCLK);
+        shift_register((boardDisplayBits>>boardDisplayRow*8) & bitMask, LED_DATA,LED_SRCLK);
         bitMask = bitMask << 1;
     }
     digitalWrite(LED_CLK, 1);
@@ -34,6 +110,7 @@ void Board::display_board(){
     }
 
 }
+
 
 
 void clear_board(int dataPin, int strclk, int rclk){
