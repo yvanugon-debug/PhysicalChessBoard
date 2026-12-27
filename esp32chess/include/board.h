@@ -44,6 +44,7 @@ class Board{
         using MoveValidator = bool(Board::*)(position,position);
         static constexpr uint8_t movedMask = 0x40;
         static constexpr uint8_t blackMask = 0x80;
+        static constexpr uint8_t pieceMask = 0x0F;
         static constexpr uint8_t pawn = 1;
         static constexpr uint8_t knight = 2;
         static constexpr uint8_t bishop = 3;
