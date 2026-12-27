@@ -245,6 +245,7 @@ bool Board::is_game_end(){
     }
     if (gameDraw){
         boardDisplayBits = 0;
+        return true;
         
     } else if (gameResign){
         //distinguish between white and black resign
@@ -253,6 +254,7 @@ bool Board::is_game_end(){
         }else{
             boardDisplayBits = 0;
         }
+        return true;
     }
     else if (is_checkmate(kingPos)){
         if (turn != 0){
