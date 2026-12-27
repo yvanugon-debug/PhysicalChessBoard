@@ -12,8 +12,8 @@ using namespace std;
 class GameRunner{
     private:
         //a referance to the board
-        uint8_t IOLight = 0;
-        uint8_t buttonsPressed = 0;
+        volatile uint8_t IOLight = 0;
+        volatile uint8_t buttonsPressed = 0;
 
         Board& board;
         position selectedPos;

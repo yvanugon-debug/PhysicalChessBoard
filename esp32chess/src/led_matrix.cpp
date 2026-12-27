@@ -5,7 +5,7 @@
 #define LED_CLK 2
 #define LED_SRCLK 4
 #define LED_DATA 15
-constexpr int HALL_ROW_PIN[8] = {13,12,14,27,26,25,33,32};
+constexpr int HALL_ROW_PIN[8] = {13,14,27,26,25,33,32,35};
 #define HALL_DATA 16
 #define HALL_SRCLK 5
 #define HALL_RCLK 17
@@ -67,13 +67,13 @@ void GameRunner::read_board(){
         }
         digitalWrite(HALL_RCLK,1);
         digitalWrite(HALL_RCLK,0);
-        delay(10);
+        delayMicroseconds(100);
         for (int i = 0; i < 8; i++){
             shift_register(rowNum == i, HALL_DATA, HALL_SRCLK);
         }
         digitalWrite(HALL_RCLK,1);
         digitalWrite(HALL_RCLK,0);
-        delay(10);
+        delayMicroseconds(100);
 
 
         for (int i = 0; i < 8; i++){
@@ -89,7 +89,7 @@ void GameRunner::read_board(){
 void GameRunner::display_IO(){
     uint8_t sel = 1;
     for (int i  = 0; i < 8; i++){
-        shift_register((sel == IOLight),BUTTON_DATA,BUTTON_SRCLK);
+        shift_register((sel & IOLight),BUTTON_DATA,BUTTON_SRCLK);
         sel = sel << 1;
     }
     for (int i = 0; i< 8; i++){

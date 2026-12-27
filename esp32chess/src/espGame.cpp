@@ -26,40 +26,42 @@ uint8_t GameRunner::promotion_input(position pos){
     uint8_t piece;
     //this is used so that same function can be used for both white and black
     int shift = 4;
-    if (colour = board.blackMask){
+    if (colour == board.blackMask){
         shift = 0;
     }
     
-    uint8_t prevResponce = buttonsPressed;
-    uint8_t responce;
-    uint8_t cycleMask = 0x02;
-    uint8_t confirmMask = 0x01;
+    
+    uint8_t responce = buttonsPressed;
+    uint8_t cycleMask = 0x02 << shift;
+    uint8_t confirmMask = 0x01 << shift;
+    //magic numbers that transition the light bits to next state
+    uint8_t lightMasks[] = {0x03,0x12,0x30,0x21};   
+    IOLight |= 0x01;
     while (!inputGiven){
-        responce = buttonsPressed;
-        
-        responce = prevResponce;
-        responce = responce << shift;
-        responce = responce >> 4;
-
-        if (responce & cycleMask){
-            index++;
-            if (index >=4){
-                index = 0;
+       
+        if (responce != buttonsPressed){
+            responce = buttonsPressed;
+            
+            
+            Serial.printf("buttons pressed: %x \n IOLights: %x\n index: %d\n",buttonsPressed,IOLight,index);
+            Serial.printf("cycle: %d     confirm: %d\n",(responce&cycleMask),(responce&confirmMask));
+            Serial.printf("responce: %d\n",responce);
+            if (responce & cycleMask){
+                IOLight = IOLight ^ lightMasks[index];
+                index++;
+                
+                if (index >=4){
+                    index = 0;
+                }
+                
+            }else if(responce & confirmMask || (board.gameDraw || board.gameResign)){
+                IOLight = 0;
+                return (pieces[index]);
             }
-        }else if(responce & confirmMask || (board.gameDraw || board.gameResign)){
-            return (pieces[index]);
         }
 
-
-        
-        
-        
-
-
-        
-
     }
-    return piece;
+    return piece | colour;
 
 
 }
@@ -220,12 +222,13 @@ void GameRunner::game_runner(){
             board.set_bits(empty);
             add_history_game();
             buttonsPressed = 0;
+            IOLight = 0;
         };
         
         if (board.is_game_end()){
             break;
         }
-        
+        //IOLight = 0xFF;
         select_piece_game();
         moveMade = move_piece_game();
     }

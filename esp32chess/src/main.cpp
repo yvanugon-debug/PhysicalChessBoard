@@ -19,9 +19,9 @@ void initialise_pins();
 void setup() {
   //uint32_t frequency = 10000;
   Serial.begin(115200);
-  delay(5000);   // lets the monitor connect before your first print
+  delay(500);   // lets the monitor connect before your first print
   Serial.println("boot");
-  hw_timer_t *timer =  timerBegin(0,80,true);
+  hw_timer_t *timer =  timerBegin(0,60,true);
   initialise_pins();
   int ERROR_LED = 2;
   pinMode(ERROR_LED,OUTPUT);
