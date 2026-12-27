@@ -33,6 +33,8 @@ class Board{
         
 
     public:
+        volatile bool gameDraw = 0;
+        volatile uint8_t gameResign = 0;
         void set_bits(std::vector<position> squares);
         uint64_t get_layout();
         std::vector<position> get_valid_moves();
@@ -42,6 +44,7 @@ class Board{
         using MoveValidator = bool(Board::*)(position,position);
         static constexpr uint8_t movedMask = 0x40;
         static constexpr uint8_t blackMask = 0x80;
+        static constexpr uint8_t pieceMask = 0x0F;
         static constexpr uint8_t pawn = 1;
         static constexpr uint8_t knight = 2;
         static constexpr uint8_t bishop = 3;

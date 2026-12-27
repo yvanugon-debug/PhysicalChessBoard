@@ -4,7 +4,7 @@ uint8_t Board::get_piece(position pos){
     return board[pos.x][pos.y];
 }
 
-vector<position> Board::get_valid_moves(){
+std::vector<position> Board::get_valid_moves(){
     return validMoves;
 }
 
@@ -51,10 +51,6 @@ Board::~Board(){
 
 
 Board::Board(){
-    cout << "initialising board"<<endl;
-    
-
-
     for (int i = 0; i<8; i++){
         for (int j = 0; j<8; j++){
             this->board[i][j] = 0;
@@ -81,6 +77,4 @@ Board::Board(){
 
     board[4][0] = king;
     board[4][7] = king | blackMask;
-
-    //pastMoveCode[0][0] = board_encode
 }

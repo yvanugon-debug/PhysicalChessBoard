@@ -45,6 +45,8 @@ void initialise_pins(){
     pinMode(BUTTON_DATA,OUTPUT);
     pinMode(BUTTON_RCLK,OUTPUT);
     pinMode(BUTTON_SRCLK,OUTPUT);
+    //pin 35 defaults to INPUT not INPUT_PULLUP (due to the esp32 not having an internal pullup on that pin)
+    //it is pulled high externally
     for (int i = 0; i<8;i++){
         pinMode(HALL_ROW_PIN[i],INPUT_PULLUP);
     }

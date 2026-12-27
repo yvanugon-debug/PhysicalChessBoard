@@ -52,23 +52,24 @@ void Board::move_piece(position move, position selectedPos){
     
     
 
-    //deal with enpassant capture
-    int step = 1;
-    if ((board[selectedPos.x][selectedPos.y] & blackMask) == blackMask){
-        step = -1;
-    }
-    //deletes the pawn taken in enpassant
-    if (enPassantPawn.y == move.y && enPassantPawn.x == move.x && (0x0F &board[selectedPos.x][selectedPos.y]) == pawn){ 
-        resetFlag = true;
-        board[enPassantPawn.x][enPassantPawn.y - step] = 0;
-    }
-    enPassantPawn = {0,0};
+    
     
     bool isValid = false;
     for (int i = 0; i < validMoves.size(); i++){
 
         
         if (validMoves[i].x == move.x && validMoves[i].y == move.y){
+            //deal with enpassant capture
+            int step = 1;
+            if ((board[selectedPos.x][selectedPos.y] & blackMask) == blackMask){
+                step = -1;
+            }
+            //deletes the pawn taken in enpassant
+            if (enPassantPawn.y == move.y && enPassantPawn.x == move.x && (pieceMask &board[selectedPos.x][selectedPos.y]) == pawn){ 
+                resetFlag = true;
+                board[enPassantPawn.x][enPassantPawn.y - step] = 0;
+            }
+            enPassantPawn = {0,0};
             isValid = true;
             if (board[move.x][move.y] != 0 || (board[selectedPos.x][selectedPos.y] & 0x0F) == pawn){
                 resetFlag = true;
@@ -92,11 +93,15 @@ void Board::move_piece(position move, position selectedPos){
         
         }
     }
+    
     if (resetFlag){
         reset_move_tracker();
     }
     if (isValid){
-        moveSinceReset++;
+        if (!resetFlag){
+            moveSinceReset++;
+        }
+        
         turn = turn ^ blackMask;
     }
     validMoves.clear();
@@ -139,7 +144,7 @@ bool Board::is_valid_castle(position currentPos, position move){
     if (move.x == 2 && move.y == currentPos.y){
         baseNum = -1;
         castle = board[0][move.y];
-        for (int i = 1; i <4; i++){
+        for (int i = 1; i < 4; i++){
             if (board[i][move.y] != 0){
                 return false;
             }
@@ -154,8 +159,11 @@ bool Board::is_valid_castle(position currentPos, position move){
         return false;
     }
 
-    if ((board[currentPos.x][currentPos.y] & movedMask) == 0 && (castle & movedMask) == 0){
+    if ((board[currentPos.x][currentPos.y] & movedMask) == 0 && (castle & movedMask) == 0 && (castle)){
         isValid = true;
+    }
+    if (!isValid){
+        return false;
     }
     //check that it doesnt move through check
     position kingPos;
@@ -176,19 +184,23 @@ bool Board::is_valid_enpassant(position currentPos, position move){
     bool isValid = false;
     
     if (enPassantPawn.x == 0 && enPassantPawn.y == 0){
-        
         return isValid;
     }
 
-   
+   int squareRemove = 3;
+   if (enPassantPawn.y == 5){
+        squareRemove = 4;
+   }
 
     if (enPassantPawn.x == move.x && enPassantPawn.y == move.y){
-        
         isValid = true;
+        uint8_t pawnVal = board[enPassantPawn.x][squareRemove];
+        board[enPassantPawn.x][squareRemove] = 0;
+        isValid = !(is_move_into_check(currentPos,move));
+        board[enPassantPawn.x][squareRemove] = pawnVal;
     }
-
-
-    return isValid;
+    
+    return isValid && (pawn == (board[currentPos.x][currentPos.y] & pieceMask));
 }
 
 bool Board::is_move_into_check(position currentPos, position move){
@@ -242,7 +254,7 @@ vector<position> Board::valid_moves(position currentPos, MoveValidator function)
             move.x = i;
             move.y = j;
             if ((this->*function)(currentPos, move)){
-                if (!is_move_into_check(currentPos,move)){
+                if (!is_move_into_check(currentPos,move) || is_valid_enpassant(currentPos,move)){
                     validMoves.push_back(move);  
 
                 } 

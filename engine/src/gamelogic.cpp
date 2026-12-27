@@ -1,7 +1,7 @@
 #include "../include/board.h"
 
-string Board::board_encode(){
-    string boardCode;
+std::string Board::board_encode(){
+    std::string boardCode;
     for (int i = 0; i < 8; i++){
         for (int j = 0; j<8; j++){
             boardCode.push_back(board[i][j] & 0x8F);
@@ -81,7 +81,7 @@ bool Board::is_insufficient_material(){
 
     
     //get a vector of all pieces excluding kings
-    vector<uint8_t> pieces;
+    std::vector<uint8_t> pieces;
     for (int i = 0; i < 8; i++){
         for (int j = 0; j < 8 ; j++){
             if (board[i][j] != 0 && (board[i][j] & 0x0F) != king){
@@ -136,7 +136,7 @@ bool Board::is_three_repeat(){
     }
     int arrayToCheck = xorBit^1;
     int score = 0;
-    vector<int> indexes;
+    std::vector<int> indexes;
     //once turns are implemneted return to this
     //this will require taking the last element of the array and checking if 2 other positions are the same in past 50 moves
     //once this is acheived check for the edge cases such as castling 
