@@ -1,4 +1,4 @@
-#include "../include/board.h"
+#include "board.h"
 #include "../include/gamerunner.h"
 #include <Arduino.h>
 constexpr int PROMOTION_BUTTONS[4] = {10,11,12,13};

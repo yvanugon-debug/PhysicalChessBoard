@@ -1,4 +1,4 @@
-#include "../include/board.h"
+#include "board.h"
 
 uint8_t Board::get_piece(position pos){
     return board[pos.x][pos.y];

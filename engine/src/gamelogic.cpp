@@ -1,4 +1,4 @@
-#include "../include/board.h"
+#include "board.h"
 
 std::string Board::board_encode(){
     std::string boardCode;

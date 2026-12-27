@@ -1,5 +1,5 @@
-#include "../../engine/include/board.h"
-#include "../../engine/include/gamerunner.h"
+#include "board.h"
+#include "gamerunner.h"
 
 
 void Board::display_details(){

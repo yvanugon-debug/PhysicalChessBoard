@@ -1,6 +1,6 @@
 #pragma once
 #include <Arduino.h>
-#include "../include/board.h"
+#include "board.h"
 #include "../include/gamerunner.h"
 #define LED_CLK 2
 #define LED_SRCLK 4

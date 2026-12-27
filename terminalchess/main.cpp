@@ -1,5 +1,5 @@
-#include "../include/board.h"
-#include "../include/gamerunner.h"
+#include "board.h"
+#include "gamerunner.h"
 
 
 int main(){

@@ -1,6 +1,6 @@
 #include <Arduino.h>
 #include <FunctionalInterrupt.h>
-#include "../include/board.h"
+#include "board.h"
 #include "../include/gamerunner.h"
 
 Board board;

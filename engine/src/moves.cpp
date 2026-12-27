@@ -1,6 +1,6 @@
-#include "../include/board.h"
-#include "../include/gamerunner.h"
+#include "board.h"
 #include <iostream>
+using namespace std;
 
 
 bool Board::can_capture(position target, uint8_t colour){

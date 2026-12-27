@@ -4,6 +4,7 @@ board: engine/src/board.cpp
 	g++ engine/src/gamelogicterminal.cpp engine/src/main.cpp engine/src/board.cpp engine/src/moves.cpp -I engine/include -o engine/outputs/board
 	./engine/outputs/board
 
-terminal: engine/src/board.cpp 
-	g++ terminalchess/terminalGame.cpp engine/src/gamelogic.cpp engine/src/main.cpp engine/src/board.cpp engine/src/moves.cpp -I engine/include -o engine/outputs/board
+terminal:
+	mkdir -p engine/outputs
+	g++ -Iengine/include engine/src/*.cpp terminalchess/*.cpp -o engine/outputs/board
 	./engine/outputs/board
