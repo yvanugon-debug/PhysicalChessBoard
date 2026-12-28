@@ -1,8 +1,8 @@
-all: board terminal
 
-board: engine/src/board.cpp 
-	g++ engine/src/gamelogicterminal.cpp engine/src/main.cpp engine/src/board.cpp engine/src/moves.cpp -I engine/include -o engine/outputs/board
-	./engine/outputs/board
+
+esp32:
+	pio run -d esp32chess -t upload
+	pio device monitor -d esp32chess
 
 terminal:
 	mkdir -p engine/outputs
