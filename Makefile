@@ -1,5 +1,7 @@
 
-
+track:
+	pio device monitor -d esp32chess
+	
 esp32:
 	pio run -d esp32chess -t upload
 	pio device monitor -d esp32chess

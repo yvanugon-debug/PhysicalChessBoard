@@ -96,6 +96,7 @@ class Board{
         bool is_checkmate(position kingPos);
         std::string board_encode();
         void display_board();
+        void set_display(uint64_t bits);
         
         
     

@@ -210,12 +210,36 @@ void GameRunner::select_piece_game(){
 
 }
 
+void Board::set_display(uint64_t bits){
+    boardDisplayBits = bits;
+}
 
+void GameRunner::display_result(){
+    IOLight = 0;
+    buttonsPressed = 0;
+    display_IO();
+
+    uint64_t bits = 0;
+    board.set_display(bits);
+    uint32_t lastFlip = millis();
+
+    while (!buttonsPressed) {
+        if (millis() - lastFlip >= 500) {
+            bits = ~bits;
+            board.set_display(bits);
+            lastFlip = millis();
+        }
+        board.display_board();
+        buttonsPressed = read_buttons();
+        delay(1);
+    }
+}
 void GameRunner::game_runner(){
     Serial.println("loading position");
-    bool moveMade = true;
+    bool moveMade = false;
     while (1){
         Serial.println("game running...");
+        Serial.printf("IOlight = %x\n",IOLight);
         
         if (moveMade) {
             std::vector<position> empty;
@@ -226,7 +250,7 @@ void GameRunner::game_runner(){
         };
         
         if (board.is_game_end()){
-            break;
+            return;
         }
         //IOLight = 0xFF;
         select_piece_game();

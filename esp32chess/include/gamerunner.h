@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <map>
 #include <string>
+#include <esp_attr.h>
 //#pragma once
 //#include "board.h"
 
@@ -33,6 +34,8 @@ class GameRunner{
         void check_draw_agreement();
         void check_resign();
         void display_IO();
+        void display_result();
+        
 
 
 };

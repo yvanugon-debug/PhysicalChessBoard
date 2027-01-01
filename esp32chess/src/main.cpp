@@ -5,6 +5,7 @@
 
 Board board;
 GameRunner runner(board);
+hw_timer_t *timer =  timerBegin(0,60,true);
 
 void IRAM_ATTR onTimer() {
   //Serial.println("interrupt game");
@@ -21,7 +22,7 @@ void setup() {
   Serial.begin(115200);
   delay(500);   // lets the monitor connect before your first print
   Serial.println("boot");
-  hw_timer_t *timer =  timerBegin(0,60,true);
+  //hw_timer_t *timer =  timerBegin(0,60,true);
   initialise_pins();
   int ERROR_LED = 2;
   pinMode(ERROR_LED,OUTPUT);
@@ -40,6 +41,12 @@ void loop() {
   // put your main code here, to run repeatedly:
   
   runner.game_runner();
+  timerStop(timer);
+  delay(1000);
+  runner.display_result();
+  //delay(2000);
+  
+  ESP.restart();
 }
 
 // put function definitions here:
